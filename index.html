@@ -2,463 +2,546 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NexaFlow Studio — Founded by Raman | WhatsApp Automation, AI &amp; 3D Ads</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>NexaFlow Studio — WhatsApp Automation, Websites &amp; 3D Ad Videos</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <canvas id="bgCanvas"></canvas>
-  <div class="aurora aurora-1"></div>
-  <div class="aurora aurora-2"></div>
+  <!-- Service-Themed Kinetic Background Canvas -->
+  <canvas id="serviceCanvas" aria-hidden="true"></canvas>
 
-  <div id="toast" class="toast">
-    <span>✓</span>
-    <span id="toastText">Done!</span>
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span class="toast-dot"></span>
+    <span id="toastText">Done</span>
   </div>
 
-  <header class="navbar">
-    <div class="container nav-inner">
-      <a href="#top" class="brand">
-        <div class="brand-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+  <!-- TOP NAVIGATION BAR -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <button class="brand" data-route="home" aria-label="NexaFlow Studio Home">
+        <div class="brand-mark">
+          <!-- Apna generated logo save karke use karna ho to: <img src="logo.png" alt="NexaFlow Studio" /> -->
+          <svg viewBox="0 0 40 40" width="26" height="26" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="nfGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#f8fafc"/>
+                <stop offset="55%" stop-color="#34d399"/>
+                <stop offset="100%" stop-color="#0ea5e9"/>
+              </linearGradient>
+            </defs>
+            <path d="M6 31V9L19 26V9H34L30 14H24V19H31L28 24H24V31H19L11 19V31H6Z" fill="url(#nfGrad)"/>
+          </svg>
         </div>
-        <div>
-          <div class="brand-title">NEXA<span>FLOW</span></div>
-          <div class="brand-sub">Automation Studio</div>
+        <div class="brand-text">
+          <span class="brand-name">NexaFlow</span>
+          <span class="brand-sub">STUDIO</span>
         </div>
-      </a>
+      </button>
 
-      <nav class="nav-links">
-        <a href="#founder">Founder</a>
-        <a href="#services">Services</a>
-        <a href="#store">Solutions Store <span class="pill-mini">6 Ready</span></a>
-        <a href="#process">Process &amp; Security</a>
-        <a href="#reviews">Client Reviews</a>
+      <!-- Desktop Multi-Page Links -->
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <button class="nav-tab active" data-route="home" data-i18n="nav_home">Home</button>
+        <button class="nav-tab" data-route="profile" data-i18n="nav_profile">Founder</button>
+        <button class="nav-tab" data-route="services" data-i18n="nav_services">Services</button>
+        <button class="nav-tab" data-route="store" data-i18n="nav_store">Solutions Store</button>
+        <button class="nav-tab" data-route="reviews" data-i18n="nav_reviews">Reviews</button>
       </nav>
 
-      <div style="display:flex;align-items:center;gap:10px;">
-        <button id="navWhatsAppBtn" class="btn btn-primary nav-cta-desktop">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-          Start 7-Day Free Pilot
-        </button>
-        <button id="mobileMenuBtn" class="menu-btn" aria-label="Toggle Menu">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      <!-- Right Controls: Language Toggle + WhatsApp Icon (No Phone Number Displayed) -->
+      <div class="topbar-actions">
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button id="langEn" class="lang-btn active" data-lang="en">EN</button>
+          <button id="langHi" class="lang-btn" data-lang="hi">Hinglish</button>
+        </div>
+
+        <button class="wa-icon-btn" data-wa="default" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true">
+            <path d="M12.03 2C6.51 2 2.04 6.47 2.04 11.99c0 1.76.46 3.48 1.33 4.99L2 22l5.15-1.35a9.93 9.93 0 0 0 4.88 1.25h.01c5.52 0 9.99-4.47 9.99-9.99A9.98 9.98 0 0 0 12.03 2zm5.82 14.12c-.25.7-1.44 1.34-2 1.42-.51.08-1.16.11-1.88-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5.01-4.36-5.16-4.56-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38h.58c.19 0 .44-.07.69.52.25.6.86 2.09.93 2.24.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.37 2.45 1.52.3.15.48.13.66-.08.18-.2.76-.88.96-1.19.2-.3.4-.25.68-.15.28.1 1.76.83 2.06.98.3.15.5.23.58.35.08.13.08.73-.17 1.43z"/>
+          </svg>
         </button>
       </div>
-    </div>
-
-    <div id="mobileMenu" class="mobile-menu">
-      <a href="#founder" class="mobile-nav-link">Meet Founder (Raman)</a>
-      <a href="#services" class="mobile-nav-link">Services</a>
-      <a href="#store" class="mobile-nav-link">Solutions Store (6 Ready)</a>
-      <a href="#process" class="mobile-nav-link">Process &amp; Security</a>
-      <a href="#reviews" class="mobile-nav-link">Client Reviews</a>
-      <button id="mobileWhatsAppBtn" class="btn btn-primary btn-full">Start 7-Day Free Pilot</button>
     </div>
   </header>
 
-  <main id="top">
-    <!-- HERO -->
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <div class="eyebrow">
-            <span class="dot-ping"></span>
-            <span>FOUNDED BY RAMAN • EX-INDIAN ARMY • HISAR, INDIA</span>
+  <!-- MAIN VIEWPORT (DEDICATED PAGES — NO LONG SCROLL WALL) -->
+  <main class="app-stage">
+
+    <!-- ==================== PAGE 1: HOME ==================== -->
+    <section id="page-home" class="page-view active" data-page="home">
+      <div class="container page-pad">
+        <div class="home-grid">
+          <div class="home-copy">
+            <div class="status-chip">
+              <span class="live-dot"></span>
+              <span data-i18n="home_badge">NexaFlow Studio • WhatsApp, Web &amp; 3D Ad Systems</span>
+            </div>
+            <h1 class="hero-h1" data-i18n="home_title">Automation &amp; digital systems built for real business growth.</h1>
+            <p class="hero-lead" data-i18n="home_sub">
+              We build 24/7 WhatsApp booking bots, custom AI workflows, fast business websites, and 3D story promo videos for clinics, coaching institutes, salons, workshops, and growing brands — with a 7-day free live pilot before you commit.
+            </p>
+
+            <div class="btn-row">
+              <button class="btn btn-primary" data-wa="pilot">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12.03 2C6.51 2 2.04 6.47 2.04 11.99c0 1.76.46 3.48 1.33 4.99L2 22l5.15-1.35a9.93 9.93 0 0 0 4.88 1.25h.01c5.52 0 9.99-4.47 9.99-9.99A9.98 9.98 0 0 0 12.03 2zm5.82 14.12c-.25.7-1.44 1.34-2 1.42-.51.08-1.16.11-1.88-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5.01-4.36-5.16-4.56-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38h.58c.19 0 .44-.07.69.52.25.6.86 2.09.93 2.24.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.37 2.45 1.52.3.15.48.13.66-.08.18-.2.76-.88.96-1.19.2-.3.4-.25.68-.15.28.1 1.76.83 2.06.98.3.15.5.23.58.35.08.13.08.73-.17 1.43z"/></svg>
+                <span data-i18n="cta_pilot">Start 7-Day Free Pilot</span>
+              </button>
+              <button class="btn btn-secondary" data-route="store" data-i18n="cta_store">Browse Solutions Store</button>
+              <button class="btn btn-ghost" data-route="profile" data-i18n="cta_founder">Meet Founder</button>
+            </div>
+
+            <!-- Compact Metrics -->
+            <div class="stat-strip">
+              <div class="stat-box">
+                <div class="stat-num">&lt; 5s</div>
+                <div class="stat-lbl" data-i18n="stat_reply">Instant Auto-Reply</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-num">6</div>
+                <div class="stat-lbl" data-i18n="stat_systems">Ready Systems</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-num">100%</div>
+                <div class="stat-lbl" data-i18n="stat_private">Private Client DB</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-num">7 Days</div>
+                <div class="stat-lbl" data-i18n="stat_trial">Free Live Pilot</div>
+              </div>
+            </div>
           </div>
-          <h1>24/7 <span class="shimmer-text">WhatsApp &amp; AI Automation</span> for Local Businesses</h1>
-          <p class="hero-desc">
-            At <strong style="color:#fff;">NexaFlow Studio</strong>, I build custom WhatsApp Smart Systems, AI workflows, mobile-fast websites, and 3D story promo videos that stop missed leads, automate bookings &amp; reminders, and grow repeat visits — with zero extra staff.
-          </p>
-          <div class="hero-actions">
-            <button id="heroPilotBtn" class="btn btn-primary btn-lg pulse-ring">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-              Start 7-Day Free Pilot
-            </button>
-            <a href="#founder" class="btn btn-ghost btn-lg">Meet The Founder</a>
-          </div>
-          <div class="kpi-grid">
-            <div class="glass-card kpi-card"><div class="kpi-val c-em">&lt; 5 sec</div><div class="kpi-lbl">24/7 Auto Reply</div></div>
-            <div class="glass-card kpi-card"><div class="kpi-val">6 Ready</div><div class="kpi-lbl">Industry Systems</div></div>
-            <div class="glass-card kpi-card"><div class="kpi-val c-sky">100%</div><div class="kpi-lbl">Private Data DB</div></div>
-            <div class="glass-card kpi-card"><div class="kpi-val c-amb">7 Days</div><div class="kpi-lbl">Free Live Pilot</div></div>
+
+          <!-- Interactive WhatsApp Simulator -->
+          <div class="card sim-shell">
+            <div class="sim-top">
+              <div class="sim-top-left">
+                <div class="sim-dp">NF</div>
+                <div>
+                  <div class="sim-name" data-i18n="sim_title">Live WhatsApp Bot Preview</div>
+                  <div class="sim-status" data-i18n="sim_sub">Select an industry or type below</div>
+                </div>
+              </div>
+              <span class="tag-live" data-i18n="sim_tag">Interactive</span>
+            </div>
+
+            <div class="sim-tabs" id="simButtons">
+              <button data-sim="dental" class="sim-tab active" data-i18n="ind_dental">Dental Clinic</button>
+              <button data-sim="coaching" class="sim-tab" data-i18n="ind_coaching">Coaching</button>
+              <button data-sim="salon" class="sim-tab" data-i18n="ind_salon">Salon</button>
+              <button data-sim="workshop" class="sim-tab" data-i18n="ind_workshop">Workshop</button>
+            </div>
+
+            <div id="simChat" class="sim-chat"></div>
+
+            <form id="simForm" class="sim-form">
+              <input id="simInput" class="input" type="text" placeholder="Type 'price', 'slot', or 'demo'..." />
+              <button type="submit" class="btn btn-primary btn-icon-only" aria-label="Send message">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              </button>
+            </form>
           </div>
         </div>
 
-        <!-- LIVE WHATSAPP SIMULATOR -->
-        <div class="glass-card sim-card">
-          <div class="sim-head">
-            <div class="sim-head-left">
-              <div class="sim-avatar">
-                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" y1="16" x2="8" y2="16"/><line x1="16" y1="16" x2="16" y2="16"/></svg>
-              </div>
-              <div>
-                <div class="sim-title">Live WhatsApp AI Demo</div>
-                <div class="sim-sub">Tap any industry below to test live</div>
-              </div>
-            </div>
-            <span class="sim-tag">Interactive</span>
-          </div>
-
-          <div class="sim-pills" id="simButtons">
-            <button data-sim="dental" class="sim-pill active">Dental Clinic</button>
-            <button data-sim="coaching" class="sim-pill">Coaching / IELTS</button>
-            <button data-sim="salon" class="sim-pill">Unisex Salon</button>
-            <button data-sim="workshop" class="sim-pill">Car Workshop</button>
-          </div>
-
-          <div id="simChat" class="sim-chat"></div>
-
-          <form id="simForm" class="sim-form">
-            <input id="simInput" class="input-field" type="text" placeholder="Type 'price', 'slot', or 'demo' to test..." />
-            <button type="submit" class="btn btn-primary" aria-label="Send">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-            </button>
-          </form>
+        <!-- Quick Page Cards -->
+        <div class="quick-nav-grid">
+          <button class="card quick-card" data-route="profile">
+            <div class="qc-kicker" data-i18n="qc_profile_k">FOUNDER PROFILE</div>
+            <div class="qc-title" data-i18n="qc_profile_t">Raman • Ex-Indian Army</div>
+            <div class="qc-desc" data-i18n="qc_profile_d">View background, built systems, and direct contact.</div>
+          </button>
+          <button class="card quick-card" data-route="services">
+            <div class="qc-kicker" data-i18n="qc_serv_k">SERVICES &amp; SECURITY</div>
+            <div class="qc-title" data-i18n="qc_serv_t">4 Core Business Solutions</div>
+            <div class="qc-desc" data-i18n="qc_serv_d">WhatsApp bots, AI workflows, websites &amp; 3D video ads.</div>
+          </button>
+          <button class="card quick-card" data-route="store">
+            <div class="qc-kicker" data-i18n="qc_store_k">SOLUTIONS STORE</div>
+            <div class="qc-title" data-i18n="qc_store_t">6 Ready-to-Deploy Systems</div>
+            <div class="qc-desc" data-i18n="qc_store_d">Preview workflows and request a 7-day free pilot.</div>
+          </button>
+          <button class="card quick-card" data-route="reviews">
+            <div class="qc-kicker" data-i18n="qc_rev_k">CLIENT FEEDBACK</div>
+            <div class="qc-title" data-i18n="qc_rev_t">Verified Client Reviews</div>
+            <div class="qc-desc" data-i18n="qc_rev_d">Real client ratings — zero fake testimonials.</div>
+          </button>
         </div>
       </div>
     </section>
 
-    <!-- FOUNDER / OWNER PROFILE (ANIMATED REVEAL DOSSIER) -->
-    <section id="founder" class="section founder-section">
-      <div class="container">
-        <div class="sec-head reveal-el">
-          <div class="sec-kicker">Leadership &amp; Discipline</div>
-          <h2 class="sec-title">Meet The Founder of <span class="shimmer-text">NexaFlow Studio</span></h2>
-          <p class="sec-sub" style="margin:8px auto 0;">Military-grade discipline, modern AI engineering, and transparent local execution — built from the ground up.</p>
+    <!-- ==================== PAGE 2: FOUNDER PROFILE (SOCIAL / FACEBOOK STYLE) ==================== -->
+    <section id="page-profile" class="page-view" data-page="profile">
+      <div class="container page-pad">
+        <div class="fb-profile-shell card">
+          <!-- Cover Banner -->
+          <div class="fb-cover">
+            <div class="fb-cover-grid"></div>
+            <div class="fb-cover-badge">
+              <span>NEXAFLOW STUDIO</span>
+              <span class="sep">•</span>
+              <span data-i18n="prof_cover_tag">FOUNDER &amp; OWNER</span>
+            </div>
+          </div>
+
+          <!-- Profile Header Row -->
+          <div class="fb-header">
+            <div class="fb-header-left">
+              <div class="fb-avatar" title="NexaFlow Studio Founder">
+                <!-- Baad me apni photo lagane ke liye: <img src="raman.jpg" alt="Raman" /> -->
+                <span class="fb-avatar-monogram">R</span>
+                <span class="fb-online-dot" title="Available for projects"></span>
+              </div>
+              <div class="fb-identity">
+                <div class="fb-name-line">
+                  <h1>Raman</h1>
+                  <span class="verified-check" title="Verified Founder">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
+                  <span class="army-tag" data-i18n="prof_army_badge">Ex-Indian Army</span>
+                </div>
+                <p class="fb-headline" data-i18n="prof_headline">Founder &amp; Owner at NexaFlow Studio • Automation, Websites &amp; 3D Ad Systems</p>
+                <p class="fb-subline" data-i18n="prof_loc">Hisar, Haryana, India • Serving Local &amp; International Clients</p>
+              </div>
+            </div>
+
+            <div class="fb-header-actions">
+              <button class="btn btn-primary" data-wa="founder">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12.03 2C6.51 2 2.04 6.47 2.04 11.99c0 1.76.46 3.48 1.33 4.99L2 22l5.15-1.35a9.93 9.93 0 0 0 4.88 1.25h.01c5.52 0 9.99-4.47 9.99-9.99A9.98 9.98 0 0 0 12.03 2zm5.82 14.12c-.25.7-1.44 1.34-2 1.42-.51.08-1.16.11-1.88-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5.01-4.36-5.16-4.56-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38h.58c.19 0 .44-.07.69.52.25.6.86 2.09.93 2.24.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.37 2.45 1.52.3.15.48.13.66-.08.18-.2.76-.88.96-1.19.2-.3.4-.25.68-.15.28.1 1.76.83 2.06.98.3.15.5.23.58.35.08.13.08.73-.17 1.43z"/></svg>
+                <span data-i18n="prof_msg_wa">Message on WhatsApp</span>
+              </button>
+              <a href="mailto:ramandhuwan7520@gmail.com" class="btn btn-secondary" data-i18n="prof_email_btn">Send Email</a>
+              <button id="shareProfileBtn" class="btn btn-ghost" data-i18n="prof_share">Share Profile</button>
+            </div>
+          </div>
+
+          <!-- Profile Sub-Navigation Tabs -->
+          <div class="fb-tabs" id="profileTabs">
+            <button class="fb-tab active" data-ptab="overview" data-i18n="ptab_overview">Work &amp; Bio</button>
+            <button class="fb-tab" data-ptab="built" data-i18n="ptab_built">What We Built</button>
+            <button class="fb-tab" data-ptab="standards" data-i18n="ptab_standards">How I Work</button>
+          </div>
         </div>
 
-        <div class="founder-frame reveal-el">
-          <div class="founder-card">
-            <!-- LEFT: IDENTITY & BADGES -->
-            <div class="founder-left">
-              <div class="founder-avatar-wrap">
-                <div class="radar-ring ring-1"></div>
-                <div class="radar-ring ring-2"></div>
-                <div class="founder-crest">
-                  <!-- Apni real photo lagane ke liye is div ke andar <img src="raman.jpg" alt="Raman" /> daal sakte ho -->
-                  <span class="crest-letter">R</span>
-                  <span class="crest-sub">FOUNDER</span>
-                </div>
-                <div class="veteran-ribbon">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                  EX-INDIAN ARMY
-                </div>
-              </div>
+        <!-- Facebook-Style 2-Column Body -->
+        <div class="fb-body-grid">
+          <!-- Left Sticky Intro Column -->
+          <aside class="card fb-intro">
+            <h2 class="fb-col-title" data-i18n="prof_intro_title">Intro</h2>
+            <p class="fb-bio" data-i18n="prof_bio">
+              Ex-Indian Army veteran now building practical WhatsApp automation, fast business websites, and 3D story promo videos. No hype — just reliable systems that save time and bring real customers.
+            </p>
 
-              <div class="founder-id">
-                <div class="founder-name-row">
-                  <h3>Raman</h3>
-                  <span class="verified-pill">✓ Verified Owner</span>
-                </div>
-                <p class="founder-role">Founder &amp; AI Automation Architect • NexaFlow Studio</p>
-                <p class="founder-loc">📍 Hisar, Haryana • Serving India, UAE &amp; Global Businesses</p>
-              </div>
+            <ul class="fb-details">
+              <li>
+                <span class="fb-ico">💼</span>
+                <span data-i18n="prof_d1">Founder &amp; Owner at <strong>NexaFlow Studio</strong></span>
+              </li>
+              <li>
+                <span class="fb-ico">🎖️</span>
+                <span data-i18n="prof_d2">Former <strong>Indian Army (Agniveer)</strong></span>
+              </li>
+              <li>
+                <span class="fb-ico">📍</span>
+                <span data-i18n="prof_d3">Based in <strong>Hisar, Haryana, India</strong></span>
+              </li>
+              <li>
+                <span class="fb-ico">🌍</span>
+                <span data-i18n="prof_d4">Working with clients in <strong>India, UAE &amp; Global</strong></span>
+              </li>
+              <li>
+                <span class="fb-ico">✉️</span>
+                <a href="mailto:ramandhuwan7520@gmail.com" class="link-clean">ramandhuwan7520@gmail.com</a>
+              </li>
+            </ul>
 
-              <div class="founder-metrics">
-                <div class="f-stat">
-                  <div class="f-stat-val" data-count="6" data-suffix="+">0</div>
-                  <div class="f-stat-lbl">Live Industry OS</div>
-                </div>
-                <div class="f-stat">
-                  <div class="f-stat-val" data-count="4" data-suffix="">0</div>
-                  <div class="f-stat-lbl">AI Growth Engines</div>
-                </div>
-                <div class="f-stat">
-                  <div class="f-stat-val" data-count="100" data-suffix="%">0</div>
-                  <div class="f-stat-lbl">Data Ownership</div>
-                </div>
-              </div>
+            <div class="fb-contact-row">
+              <button class="btn btn-primary btn-full" data-wa="founder">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12.03 2C6.51 2 2.04 6.47 2.04 11.99c0 1.76.46 3.48 1.33 4.99L2 22l5.15-1.35a9.93 9.93 0 0 0 4.88 1.25h.01c5.52 0 9.99-4.47 9.99-9.99A9.98 9.98 0 0 0 12.03 2zm5.82 14.12c-.25.7-1.44 1.34-2 1.42-.51.08-1.16.11-1.88-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5.01-4.36-5.16-4.56-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38h.58c.19 0 .44-.07.69.52.25.6.86 2.09.93 2.24.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.37 2.45 1.52.3.15.48.13.66-.08.18-.2.76-.88.96-1.19.2-.3.4-.25.68-.15.28.1 1.76.83 2.06.98.3.15.5.23.58.35.08.13.08.73-.17 1.43z"/></svg>
+                <span data-i18n="prof_direct_wa">Chat Directly on WhatsApp</span>
+              </button>
+              <button id="copyEmailBtn" class="btn btn-secondary btn-full" data-i18n="prof_copy_email">Copy Email Address</button>
+            </div>
+          </aside>
 
-              <div class="founder-contact-box">
-                <button id="founderWaBtn" class="btn btn-primary btn-full">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-                  WhatsApp Raman (+91 97977 11207)
-                </button>
-                <div class="founder-email-row">
-                  <a href="mailto:ramandhuwan7520@gmail.com" class="email-link">✉ ramandhuwan7520@gmail.com</a>
-                  <button id="copyEmailBtn" class="copy-mini-btn">Copy</button>
+          <!-- Right Dynamic Feed Column -->
+          <div class="fb-feed">
+            <!-- Profile Tab 1: Overview / Story Feed -->
+            <div id="ptab-overview" class="ptab-panel active">
+              <article class="card feed-post">
+                <div class="post-head">
+                  <div class="post-dp">R</div>
+                  <div>
+                    <div class="post-author">Raman <span class="post-badge" data-i18n="post_pinned">Pinned Note</span></div>
+                    <div class="post-meta" data-i18n="post_m1">Founder • NexaFlow Studio</div>
+                  </div>
+                </div>
+                <p class="post-body" data-i18n="post_b1">
+                  My time in the Indian Army taught me three things I bring to every client project: clear planning, disciplined execution, and keeping your word on deadlines. When you work with NexaFlow Studio, you don't talk to a random sales agent — you work directly with me from demo to live launch.
+                </p>
+              </article>
+
+              <article class="card feed-post">
+                <div class="post-head">
+                  <div class="post-dp">NF</div>
+                  <div>
+                    <div class="post-author" data-i18n="post_a2">Current Focus &amp; Active Builds</div>
+                    <div class="post-meta" data-i18n="post_m2">Hisar &amp; International Business Rollout</div>
+                  </div>
+                </div>
+                <p class="post-body" data-i18n="post_b2">
+                  Right now we are deploying custom WhatsApp Smart Systems for Dental Clinics, IELTS/Coaching Institutes, Unisex Salons, Car Workshops, and Property/Visa Consultants — along with 9:16 3D Pixar-style story promo videos that explain your business in 60 seconds.
+                </p>
+                <div class="post-tags">
+                  <span>WhatsApp Automation</span>
+                  <span>AI Workflows</span>
+                  <span>Business Websites</span>
+                  <span>3D Story Videos</span>
+                </div>
+              </article>
+            </div>
+
+            <!-- Profile Tab 2: What We Built -->
+            <div id="ptab-built" class="ptab-panel">
+              <div class="built-cards-grid">
+                <div class="card built-card">
+                  <div class="bc-cat">WHATSAPP OS</div>
+                  <h3 data-i18n="b1_t">6 Industry Automation Suites</h3>
+                  <p data-i18n="b1_d">Dental OPD &amp; Recall OS, Academy QR Attendance &amp; Fee OS, Salon Bridal &amp; Repeat OS, Car Workshop Digital Job-Card OS, and PropVault Lead OS.</p>
+                </div>
+                <div class="card built-card">
+                  <div class="bc-cat">3D VIDEO ENGINE</div>
+                  <h3 data-i18n="b2_t">3D Pixar &amp; Documentary Ad Studio</h3>
+                  <p data-i18n="b2_d">Custom 9:16 character story ads and word-synced Hindi/English Reels designed specifically for WhatsApp outreach and social ads.</p>
+                </div>
+                <div class="card built-card">
+                  <div class="bc-cat">WEB &amp; PORTALS</div>
+                  <h3 data-i18n="b3_t">Fast Websites &amp; Role Dashboards</h3>
+                  <p data-i18n="b3_d">Zero-bloat business websites, Owner/Reception/Guard login portals, and live Google Sheets CRM integrations.</p>
+                </div>
+                <div class="card built-card">
+                  <div class="bc-cat">AI AUTOMATION</div>
+                  <h3 data-i18n="b4_t">Autonomous Content &amp; Social Pipelines</h3>
+                  <p data-i18n="b4_d">Multi-account scheduling dashboards and automated script-to-video workflows built for consistent brand visibility.</p>
                 </div>
               </div>
             </div>
 
-            <!-- RIGHT: INTERACTIVE STORY & BUILT ECOSYSTEM TABS -->
-            <div class="founder-right">
-              <div class="founder-tabs" id="founderTabs">
-                <button data-ftab="story" class="ftab-btn active">🎖️ Army Mindset &amp; Story</button>
-                <button data-ftab="built" class="ftab-btn">⚡ What We've Built</button>
-                <button data-ftab="promise" class="ftab-btn">🛡️ Founder's Promise</button>
-              </div>
-
-              <!-- TAB 1: STORY -->
-              <div id="ftab-story" class="ftab-panel active">
-                <div class="dossier-quote">
-                  "Fauj ne mujhe ek hi cheez sikhayi hai — <strong>planning solid rakho, execution me zero excuses do, aur jo commitment karo use time par poora karo.</strong> NexaFlow Studio me har client ka system usi military discipline ke saath banta hai."
-                </div>
-                <div class="timeline-list">
-                  <div class="t-item">
-                    <div class="t-dot ib-amb">★</div>
+            <!-- Profile Tab 3: How I Work -->
+            <div id="ptab-standards" class="ptab-panel">
+              <div class="card standards-card">
+                <h3 data-i18n="std_title">4 Clear Standards on Every Project</h3>
+                <div class="std-list">
+                  <div class="std-item">
+                    <span class="std-num">01</span>
                     <div>
-                      <h4>Ex-Indian Army (Agniveer Veteran)</h4>
-                      <p>Served with discipline, precision, and high-pressure operational responsibility. Brought the exact same reliability and strict data-security mindset into tech &amp; automation.</p>
+                      <h4 data-i18n="std_1_t">Free Custom Demo First</h4>
+                      <p data-i18n="std_1_d">See a 60-second working demo built around your exact business name before spending a single rupee.</p>
                     </div>
                   </div>
-                  <div class="t-item">
-                    <div class="t-dot ib-em">⚡</div>
+                  <div class="std-item">
+                    <span class="std-num">02</span>
                     <div>
-                      <h4>Founder — NexaFlow Studio (Hisar, Haryana)</h4>
-                      <p>Helping clinics, coaching institutes, salons, car workshops, and real-estate/visa businesses automate 24/7 WhatsApp inquiries, bookings, and customer follow-ups without hiring extra staff.</p>
+                      <h4 data-i18n="std_2_t">7-Day Free Live Pilot</h4>
+                      <p data-i18n="std_2_d">Test the system with real inquiries and real customers for 7 days. Continue only when you see clear ROI.</p>
                     </div>
                   </div>
-                  <div class="t-item">
-                    <div class="t-dot ib-sky">🎬</div>
+                  <div class="std-item">
+                    <span class="std-num">03</span>
                     <div>
-                      <h4>AI Video &amp; Automation Systems Builder</h4>
-                      <p>Engineering custom 3D Pixar-style story ads, word-synced documentary explainers, and autonomous multi-platform content &amp; CRM pipelines for brands and creators.</p>
+                      <h4 data-i18n="std_3_t">100% Private Client Data</h4>
+                      <p data-i18n="std_3_d">Your patient, student, or buyer records stay inside your own encrypted database with full export control.</p>
                     </div>
                   </div>
-                </div>
-              </div>
-
-              <!-- TAB 2: WHAT WE'VE BUILT -->
-              <div id="ftab-built" class="ftab-panel">
-                <p class="ftab-intro">NexaFlow Studio sirf theory nahi bechta — ye sab systems humne khud design, code aur deploy kiye hain:</p>
-                <div class="built-grid">
-                  <div class="built-item">
-                    <div class="built-tag">WHATSAPP SMART OS</div>
-                    <h4>6 Industry Automation Suites</h4>
-                    <p>Dental &amp; OPD OS, Academy/IELTS QR Attendance OS, Salon Recall OS, Car Workshop Job-Card OS &amp; PropVault Lead OS.</p>
-                  </div>
-                  <div class="built-item">
-                    <div class="built-tag">3D VIDEO STUDIO</div>
-                    <h4>Pixar-Style Story &amp; Documentary Ads</h4>
-                    <p>9:16 vertical 3D character storytelling demos &amp; word-synced Hindi/English Reels engineered for high retention and direct leads.</p>
-                  </div>
-                  <div class="built-item">
-                    <div class="built-tag">WEB &amp; DASHBOARDS</div>
-                    <h4>Ultra-Fast Websites &amp; Admin Portals</h4>
-                    <p>Zero-lag mobile-first business websites, multi-role login panels (Owner/Reception/Guard), and live Google Sheets CRM sync.</p>
-                  </div>
-                  <div class="built-item">
-                    <div class="built-tag">AI PIPELINES</div>
-                    <h4>Autonomous Content &amp; Social Engines</h4>
-                    <p>End-to-end automated scheduling, AI script-to-video workflows, and multi-account analytics dashboards built for scale.</p>
-                  </div>
-                </div>
-              </div>
-
-              <!-- TAB 3: FOUNDER'S PROMISE -->
-              <div id="ftab-promise" class="ftab-panel">
-                <p class="ftab-intro">Har local aur international business owner ko meri taraf se 4 clear guarantees milti hain:</p>
-                <div class="promise-list">
-                  <div class="promise-row">
-                    <span class="p-num">01</span>
+                  <div class="std-item">
+                    <span class="std-num">04</span>
                     <div>
-                      <h4>Direct Work With Founder Raman</h4>
-                      <p>Koi beech ka salesperson nahi — requirement call se lekar live setup aur support tak aap directly mujhse connect rehte ho.</p>
-                    </div>
-                  </div>
-                  <div class="promise-row">
-                    <span class="p-num">02</span>
-                    <div>
-                      <h4>Free Custom Demo Before Any Payment</h4>
-                      <p>Pehle aapke exact business name aur workflow ka 60-second custom demo + 7-Day Free Live Pilot dekho, phir decide karo.</p>
-                    </div>
-                  </div>
-                  <div class="promise-row">
-                    <span class="p-num">03</span>
-                    <div>
-                      <h4>Zero Fake Claims, 100% Reality</h4>
-                      <p>Jo system actually kaam karta hai aur ROI deta hai wahi banate hain — bina kisi false hype ya hidden charges ke.</p>
-                    </div>
-                  </div>
-                  <div class="promise-row">
-                    <span class="p-num">04</span>
-                    <div>
-                      <h4>Army-Grade Data Privacy</h4>
-                      <p>Aapke patients, students ya clients ka data sirf aapke private database me rehta hai — zero third-party sharing.</p>
+                      <h4 data-i18n="std_4_t">Direct Founder Support</h4>
+                      <p data-i18n="std_4_d">One direct WhatsApp tap connects you straight to me for tweaks, updates, or new workflow requests.</p>
                     </div>
                   </div>
                 </div>
               </div>
-
             </div>
+
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SERVICES -->
-    <section id="services" class="section">
-      <div class="container">
-        <div class="sec-head reveal-el">
-          <div class="sec-kicker">What We Build</div>
-          <h2 class="sec-title">4 High-Impact Digital Growth Engines</h2>
-          <p class="sec-sub" style="margin:8px auto 0;">Practical, ROI-driven systems designed for Indian &amp; international local businesses.</p>
+    <!-- ==================== PAGE 3: SERVICES & SECURITY ==================== -->
+    <section id="page-services" class="page-view" data-page="services">
+      <div class="container page-pad">
+        <div class="page-header">
+          <div class="kicker" data-i18n="serv_kicker">SERVICES</div>
+          <h1 class="page-h1" data-i18n="serv_title">4 Practical Systems That Save Time &amp; Close More Leads</h1>
+          <p class="page-sub" data-i18n="serv_sub">Built for clinics, coaching institutes, salons, workshops, real estate, and growing businesses.</p>
         </div>
 
         <div class="grid-4">
-          <div class="glass-card tilt-card service-card reveal-el">
-            <div class="icon-box ib-em">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <div class="card srv-card">
+            <div class="srv-icon">💬</div>
+            <h3 data-i18n="s1_t">WhatsApp Automation</h3>
+            <p data-i18n="s1_d">24/7 instant replies, automatic slot booking, fee or sitting reminders, and 6-month repeat customer recall with zero ad spend.</p>
+          </div>
+          <div class="card srv-card">
+            <div class="srv-icon">⚡</div>
+            <h3 data-i18n="s2_t">AI Workflow Systems</h3>
+            <p data-i18n="s2_d">Smart workflows that qualify incoming leads, sync cleanly to Google Sheets or CRM, and alert your team automatically.</p>
+          </div>
+          <div class="card srv-card">
+            <div class="srv-icon">🌐</div>
+            <h3 data-i18n="s3_t">Fast Business Websites</h3>
+            <p data-i18n="s3_d">Clean, mobile-first websites, booking pages, and admin portals engineered to load instantly and convert Maps visitors.</p>
+          </div>
+          <div class="card srv-card">
+            <div class="srv-icon">🎬</div>
+            <h3 data-i18n="s4_t">3D Story &amp; Promo Videos</h3>
+            <p data-i18n="s4_d">Custom 9:16 3D Pixar-style story ads and word-synced documentary demos in Hindi or English for WhatsApp, Reels &amp; Shorts.</p>
+          </div>
+        </div>
+
+        <div class="split-2" style="margin-top:24px;">
+          <div class="card panel">
+            <div class="kicker" data-i18n="proc_kicker">HOW IT WORKS</div>
+            <h2 class="panel-h2" data-i18n="proc_title">From Idea to Live System in 3 Steps</h2>
+            <div class="step-list">
+              <div class="step-row">
+                <span class="step-badge">01</span>
+                <div>
+                  <h4 data-i18n="st1_t">60-Second Custom Video Demo</h4>
+                  <p data-i18n="st1_d">We show you a tailored demo using your exact business name and workflow — completely free.</p>
+                </div>
+              </div>
+              <div class="step-row">
+                <span class="step-badge">02</span>
+                <div>
+                  <h4 data-i18n="st2_t">10-Minute Setup Call</h4>
+                  <p data-i18n="st2_d">We map your services, timings, rates, and staff flow so everything matches how you actually operate.</p>
+                </div>
+              </div>
+              <div class="step-row">
+                <span class="step-badge">03</span>
+                <div>
+                  <h4 data-i18n="st3_t">7-Day Free Live Pilot</h4>
+                  <p data-i18n="st3_d">Run the live system with real customers for 7 days. Move forward only when you see measurable results.</p>
+                </div>
+              </div>
             </div>
-            <h3>WhatsApp Automation</h3>
-            <p>24/7 instant replies, automatic slot booking, fee/sitting reminders, and 6-month repeat customer recall with ₹0 ad spend.</p>
           </div>
 
-          <div class="glass-card tilt-card service-card reveal-el">
-            <div class="icon-box ib-sky">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><path d="M10 6.5h4M17.5 10v4"/></svg>
+          <div class="card panel sec-panel">
+            <div>
+              <div class="kicker" data-i18n="sec_kicker">DATA PRIVACY</div>
+              <h2 class="panel-h2" data-i18n="sec_title">100% Private &amp; Secure Architecture</h2>
+              <p class="panel-sub" data-i18n="sec_sub">Built for clinics, academies, and businesses that cannot compromise on client confidentiality:</p>
+              <ul class="check-list">
+                <li><span class="chk">✓</span> <span data-i18n="sec_1">Official Meta WhatsApp Business Architecture</span></li>
+                <li><span class="chk">✓</span> <span data-i18n="sec_2">Encrypted Private Cloud Database</span></li>
+                <li><span class="chk">✓</span> <span data-i18n="sec_3">Zero Third-Party Data Sharing</span></li>
+                <li><span class="chk">✓</span> <span data-i18n="sec_4">100% Owner Admin Control &amp; Instant Export</span></li>
+              </ul>
             </div>
-            <h3>AI Workflow Systems</h3>
-            <p>Custom AI agents that qualify leads, sync to Google Sheets/CRM, send parent/patient alerts, and cut manual staff workload.</p>
-          </div>
-
-          <div class="glass-card tilt-card service-card reveal-el">
-            <div class="icon-box ib-vio">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-            </div>
-            <h3>Business Websites</h3>
-            <p>Ultra-fast, mobile-first websites, booking portals, and admin dashboards built to turn Google Maps visitors into paying leads.</p>
-          </div>
-
-          <div class="glass-card tilt-card service-card reveal-el">
-            <div class="icon-box ib-amb">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
-            </div>
-            <h3>3D Story &amp; Promo Videos</h3>
-            <p>High-retention 9:16 Pixar-style character story ads and word-synced documentary explainers tailored for Reels &amp; Shorts.</p>
+            <button class="btn btn-primary btn-full" data-wa="security" style="margin-top:20px;">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12.03 2C6.51 2 2.04 6.47 2.04 11.99c0 1.76.46 3.48 1.33 4.99L2 22l5.15-1.35a9.93 9.93 0 0 0 4.88 1.25h.01c5.52 0 9.99-4.47 9.99-9.99A9.98 9.98 0 0 0 12.03 2zm5.82 14.12c-.25.7-1.44 1.34-2 1.42-.51.08-1.16.11-1.88-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5.01-4.36-5.16-4.56-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38h.58c.19 0 .44-.07.69.52.25.6.86 2.09.93 2.24.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.37 2.45 1.52.3.15.48.13.66-.08.18-.2.76-.88.96-1.19.2-.3.4-.25.68-.15.28.1 1.76.83 2.06.98.3.15.5.23.58.35.08.13.08.73-.17 1.43z"/></svg>
+              <span data-i18n="sec_btn">Ask About Security on WhatsApp</span>
+            </button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SOLUTIONS STORE -->
-    <section id="store" class="section">
-      <div class="container">
-        <div class="sec-head-row reveal-el">
+    <!-- ==================== PAGE 4: SOLUTIONS STORE ==================== -->
+    <section id="page-store" class="page-view" data-page="store">
+      <div class="container page-pad">
+        <div class="page-header-row">
           <div>
-            <div class="sec-kicker">Ready-to-Launch Store</div>
-            <h2 class="sec-title">Our Built Solutions Store</h2>
-            <p class="sec-sub">Jo systems hum already bana chuke hain — apne business ke naam par customize karwao aur 7 din free pilot chalao.</p>
+            <div class="kicker" data-i18n="store_kicker">SOLUTIONS STORE</div>
+            <h1 class="page-h1" data-i18n="store_title">Ready-to-Launch Systems</h1>
+            <p class="page-sub" data-i18n="store_sub">Pick any built system below — we customize it for your business name and launch a 7-day free pilot.</p>
           </div>
           <div class="filter-bar" id="storeFilters">
-            <button data-cat="all" class="filter-btn active">All Systems (6)</button>
-            <button data-cat="whatsapp" class="filter-btn">WhatsApp OS</button>
-            <button data-cat="web" class="filter-btn">Web &amp; Portals</button>
-            <button data-cat="video" class="filter-btn">3D Story Ads</button>
+            <button data-cat="all" class="filter-btn active" data-i18n="f_all">All (6)</button>
+            <button data-cat="whatsapp" class="filter-btn" data-i18n="f_wa">WhatsApp OS</button>
+            <button data-cat="web" class="filter-btn" data-i18n="f_web">Web &amp; Portals</button>
+            <button data-cat="video" class="filter-btn" data-i18n="f_vid">3D Story Ads</button>
           </div>
         </div>
         <div id="storeGrid" class="grid-3"></div>
       </div>
     </section>
 
-    <!-- PROCESS & SECURITY -->
-    <section id="process" class="section">
-      <div class="container split-grid">
-        <div class="glass-card panel reveal-el">
-          <div class="sec-kicker">Zero-Risk Onboarding</div>
-          <h2 class="sec-title" style="font-size:28px;">How We Launch Your System in 3 Steps</h2>
-          <div class="step-list">
-            <div class="step-item">
-              <div class="step-num ib-em">01</div>
-              <div>
-                <h3>60-Second Custom Video Demo</h3>
-                <p>Pehle aapke exact business name aur workflow par tailored demo dekho — bilkul free, zero commitment.</p>
-              </div>
-            </div>
-            <div class="step-item">
-              <div class="step-num ib-sky">02</div>
-              <div>
-                <h3>10-Minute Requirement Call</h3>
-                <p>Aapke exact services, timings, rates aur staff flow samajh kar system customize karte hain.</p>
-              </div>
-            </div>
-            <div class="step-item">
-              <div class="step-num ib-amb">03</div>
-              <div>
-                <h3>7-Day Free Live Pilot</h3>
-                <p>Real customers par 7 din live test karo. Jab aapko khud result aur ROI dikhe, tab aage badho.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="glass-card panel sec-box reveal-el">
+    <!-- ==================== PAGE 5: CLIENT REVIEWS ==================== -->
+    <section id="page-reviews" class="page-view" data-page="reviews">
+      <div class="container page-pad">
+        <div class="page-header-row">
           <div>
-            <div class="icon-box ib-sky" style="margin-bottom:14px;">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
-            </div>
-            <h2 class="sec-title" style="font-size:26px;">100% Data Privacy &amp; Security</h2>
-            <p class="sec-sub" style="font-size:14px;">Clinics, academies aur local brands ke liye har system me built-in security milti hai:</p>
-            <ul class="check-list">
-              <li><span class="c-em">✓</span> Official Meta WhatsApp Architecture</li>
-              <li><span class="c-em">✓</span> Encrypted Private Cloud Database</li>
-              <li><span class="c-em">✓</span> Zero Third-Party Data Sharing</li>
-              <li><span class="c-em">✓</span> 100% Owner Admin Control &amp; Instant Export</li>
-            </ul>
+            <div class="kicker" data-i18n="rev_kicker">CLIENT FEEDBACK</div>
+            <h1 class="page-h1" data-i18n="rev_title">Verified Client Reviews</h1>
+            <p class="page-sub" data-i18n="rev_sub">Clients who have used our services can publish their real rating and feedback right here.</p>
           </div>
-          <button id="securityContactBtn" class="btn btn-sky btn-full" style="margin-top:22px;">Ask Raman About Security Setup</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- REVIEWS -->
-    <section id="reviews" class="section">
-      <div class="container">
-        <div class="sec-head-row reveal-el">
-          <div>
-            <div class="sec-kicker">Client Feedback Portal</div>
-            <h2 class="sec-title">Verified Client Reviews</h2>
-            <p class="sec-sub">Jinhone humari services li hain, wo yahan apna real feedback aur star rating share kar sakte hain.</p>
-          </div>
-          <div style="display:flex;flex-wrap:wrap;gap:10px;">
-            <button id="copyReviewLinkBtn" class="btn btn-ghost">Copy Review Link</button>
-            <button id="openReviewModalBtn" class="btn btn-primary">★ Write a Client Review</button>
+          <div class="btn-row">
+            <button id="copyReviewLinkBtn" class="btn btn-secondary" data-i18n="rev_copy">Copy Review Link</button>
+            <button id="openReviewModalBtn" class="btn btn-primary" data-i18n="rev_write">★ Write a Review</button>
           </div>
         </div>
 
-        <div class="glass-card review-strip reveal-el">
+        <div class="card review-bar">
           <div style="display:flex;align-items:center;gap:14px;">
             <div class="review-score" id="avgRatingDisplay">5.0 ★</div>
             <div>
-              <div style="font-weight:800;font-size:15px;color:#fff;" id="reviewCountDisplay">Verified Client Reviews Portal Active</div>
-              <div style="font-size:12px;color:#94a3b8;">100% genuine reviews — zero fake testimonials</div>
+              <div class="review-count" id="reviewCountDisplay">Verified Client Reviews Portal</div>
+              <div class="review-note" data-i18n="rev_note">100% authentic client submissions — zero fake testimonials</div>
             </div>
           </div>
-          <div class="sim-tag">✓ Clients post directly after delivery</div>
+          <span class="tag-live" data-i18n="rev_badge">✓ Direct client portal</span>
         </div>
 
         <div id="reviewsGrid" class="grid-3"></div>
       </div>
     </section>
 
-    <!-- FINAL CTA -->
-    <section class="section" style="padding-bottom:84px;">
-      <div class="container">
-        <div class="cta-banner reveal-el">
-          <h2>Ready to Put Your Business on 24/7 Autopilot?</h2>
-          <p>Message Raman directly on WhatsApp (+91 97977 11207) or email ramandhuwan7520@gmail.com — get your custom 60-second demo and 7-day free pilot started today.</p>
-          <button id="footerCtaBtn" class="btn btn-primary btn-lg">Chat With Raman on WhatsApp</button>
-        </div>
-      </div>
-    </section>
   </main>
 
-  <footer>
+  <!-- CLEAN FOOTER (NO RAW PHONE NUMBER) -->
+  <footer class="footer">
     <div class="container footer-inner">
-      <div><strong style="color:#fff;">NexaFlow Studio</strong> • Founded by Raman (Ex-Indian Army) • Hisar, Haryana, India</div>
-      <div id="footerContactDisplay" style="color:#cbd5e1;"></div>
+      <div><strong>NexaFlow Studio</strong> • <span data-i18n="foot_founder">Founded by Raman (Ex-Indian Army) • Hisar, India</span></div>
+      <div class="footer-right">
+        <a href="mailto:ramandhuwan7520@gmail.com" class="link-clean">ramandhuwan7520@gmail.com</a>
+        <button class="wa-mini-pill" data-wa="default" aria-label="Contact on WhatsApp">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12.03 2C6.51 2 2.04 6.47 2.04 11.99c0 1.76.46 3.48 1.33 4.99L2 22l5.15-1.35a9.93 9.93 0 0 0 4.88 1.25h.01c5.52 0 9.99-4.47 9.99-9.99A9.98 9.98 0 0 0 12.03 2zm5.82 14.12c-.25.7-1.44 1.34-2 1.42-.51.08-1.16.11-1.88-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5.01-4.36-5.16-4.56-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38h.58c.19 0 .44-.07.69.52.25.6.86 2.09.93 2.24.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.37 2.45 1.52.3.15.48.13.66-.08.18-.2.76-.88.96-1.19.2-.3.4-.25.68-.15.28.1 1.76.83 2.06.98.3.15.5.23.58.35.08.13.08.73-.17 1.43z"/></svg>
+          WhatsApp
+        </button>
+      </div>
     </div>
   </footer>
 
-  <button id="floatingWaBtn" class="floating-wa pulse-ring" aria-label="Chat on WhatsApp">
-    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-  </button>
+  <!-- DEDICATED MOBILE BOTTOM APP NAVIGATION -->
+  <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+    <button class="mb-item active" data-route="home">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+      <span data-i18n="nav_home">Home</span>
+    </button>
+    <button class="mb-item" data-route="profile">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span data-i18n="nav_profile">Founder</span>
+    </button>
+    <button class="mb-item" data-route="services">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      <span data-i18n="nav_services">Services</span>
+    </button>
+    <button class="mb-item" data-route="store">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+      <span data-i18n="nav_store_short">Store</span>
+    </button>
+    <button class="mb-item" data-route="reviews">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      <span data-i18n="nav_reviews">Reviews</span>
+    </button>
+  </nav>
 
   <!-- PRODUCT PREVIEW MODAL -->
   <div id="productModal" class="modal-backdrop">
-    <div class="glass-card modal-box">
+    <div class="card modal-box">
       <button id="closeProductModal" class="modal-close" aria-label="Close">✕</button>
       <div id="productModalBody"></div>
     </div>
@@ -466,26 +549,26 @@
 
   <!-- WRITE REVIEW MODAL -->
   <div id="reviewModal" class="modal-backdrop">
-    <div class="glass-card modal-box">
+    <div class="card modal-box">
       <button id="closeReviewModal" class="modal-close" aria-label="Close">✕</button>
-      <h3 style="font-size:20px;font-weight:900;color:#fff;">Submit Your Client Review</h3>
-      <p style="font-size:12px;color:#94a3b8;margin-top:4px;">Share your real experience working with NexaFlow Studio.</p>
+      <h3 class="modal-h3" data-i18n="rm_title">Submit Your Client Review</h3>
+      <p class="modal-sub" data-i18n="rm_sub">Share your real experience working with NexaFlow Studio.</p>
 
       <form id="reviewForm" style="margin-top:16px;">
         <div class="form-row-2">
           <div class="form-group">
-            <label>Your Name *</label>
-            <input id="revName" class="input-field" required type="text" placeholder="e.g. Dr. Amit Verma" />
+            <label data-i18n="rm_name">Your Name *</label>
+            <input id="revName" class="input" required type="text" placeholder="e.g. Dr. Amit Verma" />
           </div>
           <div class="form-group">
-            <label>Business Name &amp; City *</label>
-            <input id="revBiz" class="input-field" required type="text" placeholder="e.g. Smile Care, Hisar" />
+            <label data-i18n="rm_biz">Business &amp; City *</label>
+            <input id="revBiz" class="input" required type="text" placeholder="e.g. Smile Care, Hisar" />
           </div>
         </div>
 
         <div class="form-group">
-          <label>Service Taken *</label>
-          <select id="revService" class="input-field">
+          <label data-i18n="rm_srv">Service Taken *</label>
+          <select id="revService" class="input">
             <option value="WhatsApp Automation">WhatsApp Automation</option>
             <option value="AI Workflow System">AI Workflow System</option>
             <option value="Business Website">Business Website</option>
@@ -494,23 +577,23 @@
         </div>
 
         <div class="form-group">
-          <label>Rating *</label>
+          <label data-i18n="rm_rate">Rating *</label>
           <div id="starPicker" class="star-row">
             <button type="button" data-star="1" class="star-btn">★</button>
             <button type="button" data-star="2" class="star-btn">★</button>
             <button type="button" data-star="3" class="star-btn">★</button>
             <button type="button" data-star="4" class="star-btn">★</button>
             <button type="button" data-star="5" class="star-btn">★</button>
-            <span id="starLabel" style="font-size:12px;font-weight:800;color:#fcd34d;margin-left:6px;">5 / 5 Stars</span>
+            <span id="starLabel" class="star-label">5 / 5</span>
           </div>
         </div>
 
         <div class="form-group">
-          <label>Your Review *</label>
-          <textarea id="revText" class="input-field" required rows="3" placeholder="How did our automation, website or video help your business?"></textarea>
+          <label data-i18n="rm_text">Your Review *</label>
+          <textarea id="revText" class="input" required rows="3" placeholder="How did our work help your business?"></textarea>
         </div>
 
-        <button type="submit" class="btn btn-primary btn-full" style="margin-top:16px;padding:12px;">Publish Verified Review</button>
+        <button type="submit" class="btn btn-primary btn-full" style="margin-top:16px;" data-i18n="rm_btn">Publish Review</button>
       </form>
     </div>
   </div>
