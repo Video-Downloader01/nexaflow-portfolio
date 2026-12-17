@@ -1,11 +1,11 @@
 // =========================================================================
-// APNA DEDICATED BUSINESS NUMBER & EMAIL YAHAN SET KARO
+// NEXAFLOW STUDIO — OFFICIAL OWNER CONFIG
 // =========================================================================
 const CONFIG = {
   brandName: "NexaFlow Studio",
   ownerName: "Raman",
-  whatsappNumber: "919876543210", // <-- Apna 12-digit business WhatsApp number daalo (91 + 10 digits)
-  email: "contact@nexaflowstudio.in",
+  whatsappNumber: "919797711207",
+  email: "ramandhuwan7520@gmail.com",
   city: "Hisar, Haryana"
 };
 
@@ -292,7 +292,48 @@ function renderReviews() {
   `).join('');
 }
 
-// 4. 3D CARD TILT + NEURAL CANVAS (ZERO EXTERNAL LIBS)
+// 4. SCROLL REVEAL + ANIMATED FOUNDER COUNTERS
+function initScrollReveal() {
+  const els = document.querySelectorAll('.reveal-el');
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(el => el.classList.add('revealed'));
+    animateCounters();
+    return;
+  }
+  let countersStarted = false;
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('revealed');
+        if (!countersStarted && entry.target.classList.contains('founder-frame')) {
+          countersStarted = true;
+          animateCounters();
+        }
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  els.forEach(el => observer.observe(el));
+}
+
+function animateCounters() {
+  document.querySelectorAll('.f-stat-val[data-count]').forEach(el => {
+    const target = Number(el.dataset.count);
+    const suffix = el.dataset.suffix || '';
+    const duration = 900;
+    const start = performance.now();
+    function tick(now) {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = `${Math.round(target * eased)}${suffix}`;
+      if (progress < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  });
+}
+
+// 5. 3D CARD TILT + NEURAL CANVAS (ZERO EXTERNAL LIBS)
 function attachTilt() {
   document.querySelectorAll('.tilt-card').forEach(card => {
     if (card.dataset.tiltBound) return;
@@ -367,17 +408,37 @@ function initNeuralCanvas() {
   draw();
 }
 
-// 5. INIT
+// 6. INIT
 document.addEventListener('DOMContentLoaded', () => {
   const cleanNum = (CONFIG.whatsappNumber || "").replace(/[^0-9]/g, "");
   document.getElementById('footerContactDisplay').textContent =
-    `WhatsApp: +${cleanNum}${CONFIG.email ? ' • ' + CONFIG.email : ''}`;
+    `WhatsApp: +${cleanNum} • ${CONFIG.email}`;
 
   renderStore();
   renderReviews();
   runSimulation('dental');
   attachTilt();
   initNeuralCanvas();
+  initScrollReveal();
+
+  // Founder Dossier Tabs
+  document.getElementById('founderTabs').addEventListener('click', (e) => {
+    const btn = e.target.closest('.ftab-btn');
+    if (!btn) return;
+    const key = btn.dataset.ftab;
+    document.querySelectorAll('.ftab-btn').forEach(b => b.classList.toggle('active', b === btn));
+    document.querySelectorAll('.ftab-panel').forEach(p => p.classList.toggle('active', p.id === `ftab-${key}`));
+  });
+
+  document.getElementById('copyEmailBtn').addEventListener('click', () => {
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(CONFIG.email).then(() => showToast("Email copied: " + CONFIG.email));
+    }
+  });
+
+  document.getElementById('founderWaBtn').addEventListener('click', () => {
+    openWhatsApp("Hi Raman, I saw your Founder Profile on NexaFlow Studio. I'd like to discuss automation/website/video for my business.");
+  });
 
   document.getElementById('simButtons').addEventListener('click', (e) => {
     const btn = e.target.closest('.sim-pill');
