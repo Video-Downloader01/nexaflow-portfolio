@@ -44,6 +44,7 @@ body {
   background: linear-gradient(90deg, #34d399, #2dd4bf, #38bdf8, #34d399);
   background-size: 220% auto;
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
   animation: shimmer 5s linear infinite;
 }
@@ -52,11 +53,11 @@ body {
   to { background-position: 220% center; }
 }
 
-/* Scroll Reveal Animation */
+/* Always-Safe Reveal Section */
 .reveal {
-  opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.55s ease, transform 0.55s ease;
 }
 
 .reveal.visible {

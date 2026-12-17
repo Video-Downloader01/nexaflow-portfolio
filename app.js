@@ -5,7 +5,7 @@ const CONFIG = {
   brandName: "NexaFlow Studio",
   ownerName: "Raman",
   whatsappNumber: "919876543210", // <-- Yahan apna 12-digit business WhatsApp number daalo (91 + 10 digits)
-  email: "contact@nexaflowstudio.in", // <-- Apna email daalo (ya blank chhod do)
+  email: "contact@nexaflowstudio.in",
   city: "Hisar, Haryana"
 };
 
@@ -166,8 +166,8 @@ function runSimulation(key) {
 
   document.querySelectorAll('.sim-pill').forEach(btn => {
     btn.className = btn.dataset.sim === key
-      ? 'sim-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500 text-slate-950 transition'
-      : 'sim-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 text-slate-300 hover:bg-white/10 transition';
+      ? 'sim-pill px-2 py-1.5 rounded-lg text-[11px] font-bold bg-emerald-500 text-slate-950 transition whitespace-nowrap'
+      : 'sim-pill px-2 py-1.5 rounded-lg text-[11px] font-semibold bg-white/5 text-slate-300 hover:bg-white/10 transition whitespace-nowrap';
   });
 
   const steps = SIM_FLOWS[key] || SIM_FLOWS.dental;
@@ -240,7 +240,7 @@ function renderStore() {
       </div>
     </div>
   `).join('');
-  lucide.createIcons();
+  if (typeof lucide !== 'undefined') lucide.createIcons();
   attachTilt();
 }
 
@@ -270,7 +270,7 @@ function openProductModal(prod) {
   const modal = document.getElementById('productModal');
   modal.classList.remove('hidden');
   modal.classList.add('flex');
-  lucide.createIcons();
+  if (typeof lucide !== 'undefined') lucide.createIcons();
   document.getElementById('modalOrderBtn').addEventListener('click', () => {
     openWhatsApp(`Hi Raman, I want "${prod.title}" from NexaFlow Studio for my business. Please share the custom demo & 7-day free pilot.`);
   });
@@ -309,7 +309,7 @@ function renderReviews() {
         </button>
       </div>
     `;
-    lucide.createIcons();
+    if (typeof lucide !== 'undefined') lucide.createIcons();
     document.getElementById('emptyWriteReviewBtn').addEventListener('click', openReviewModal);
     return;
   }
@@ -336,7 +336,7 @@ function renderReviews() {
       </div>
     </div>
   `).join('');
-  lucide.createIcons();
+  if (typeof lucide !== 'undefined') lucide.createIcons();
 }
 
 function openReviewModal() {
@@ -351,7 +351,7 @@ function closeReviewModal() {
 }
 
 // =========================================================================
-// 4. ANIMATIONS: 3D TILT + SCROLL REVEAL + NEURAL CANVAS
+// 4. ANIMATIONS: 3D TILT + NEURAL CANVAS
 // =========================================================================
 function attachTilt() {
   document.querySelectorAll('.tilt-card').forEach(card => {
@@ -367,15 +367,6 @@ function attachTilt() {
       card.style.transform = 'perspective(800px) rotateX(0deg) rotateY(0deg) translateY(0px)';
     });
   });
-}
-
-function initScrollReveal() {
-  const obs = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) entry.target.classList.add('visible');
-    });
-  }, { threshold: 0.12 });
-  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 }
 
 function initNeuralCanvas() {
@@ -445,7 +436,7 @@ function initNeuralCanvas() {
 // 5. EVENT BINDINGS & INIT
 // =========================================================================
 window.addEventListener('DOMContentLoaded', () => {
-  lucide.createIcons();
+  if (typeof lucide !== 'undefined') lucide.createIcons();
 
   const cleanNum = (CONFIG.whatsappNumber || "").replace(/[^0-9]/g, "");
   document.getElementById('footerContactDisplay').textContent =
@@ -455,10 +446,8 @@ window.addEventListener('DOMContentLoaded', () => {
   renderReviews();
   runSimulation('dental');
   attachTilt();
-  initScrollReveal();
   initNeuralCanvas();
 
-  // Simulator controls
   document.getElementById('simButtons').addEventListener('click', (e) => {
     const btn = e.target.closest('.sim-pill');
     if (btn) runSimulation(btn.dataset.sim);
@@ -485,7 +474,6 @@ window.addEventListener('DOMContentLoaded', () => {
     }, 450);
   });
 
-  // Store filters & buttons
   document.getElementById('storeFilters').addEventListener('click', (e) => {
     const btn = e.target.closest('.store-filter');
     if (!btn) return;
@@ -515,7 +503,6 @@ window.addEventListener('DOMContentLoaded', () => {
     document.getElementById('productModal').classList.remove('flex');
   });
 
-  // Reviews controls
   document.getElementById('openReviewModalBtn').addEventListener('click', openReviewModal);
   document.getElementById('closeReviewModal').addEventListener('click', closeReviewModal);
 
@@ -562,7 +549,6 @@ window.addEventListener('DOMContentLoaded', () => {
     navigator.clipboard.writeText(link).then(() => showToast("Direct Review Link copied!"));
   });
 
-  // WhatsApp CTA buttons
   const defaultPilotMsg = "Hi Raman, I visited NexaFlow Studio. I'd like to start a 7-Day Free Pilot for my business.";
   ['navWhatsAppBtn', 'mobileWhatsAppBtn', 'heroPilotBtn', 'footerCtaBtn', 'floatingWaBtn'].forEach(id => {
     document.getElementById(id).addEventListener('click', () => openWhatsApp(defaultPilotMsg));
@@ -571,7 +557,6 @@ window.addEventListener('DOMContentLoaded', () => {
     openWhatsApp("Hi Raman, I want to know more about the 100% private database & official WhatsApp security setup.");
   });
 
-  // Mobile Menu
   document.getElementById('mobileMenuBtn').addEventListener('click', () => {
     document.getElementById('mobileMenu').classList.toggle('hidden');
   });
