@@ -1,12 +1,37 @@
+"use strict";
+
 // =========================================================================
 // NEXAFLOW STUDIO — PRIVATE CONFIG (Phone number is NEVER displayed on UI)
 // =========================================================================
-const CONFIG = {
+const CONFIG = Object.freeze({
   brandName: "NexaFlow Studio",
   ownerName: "Raman",
   whatsappNumber: "919797711207",
   email: "ramandhuwan7520@gmail.com"
-};
+});
+
+const ALLOWED_SERVICES = new Set([
+  "WhatsApp Automation",
+  "AI Workflow System",
+  "Business Website",
+  "3D Story / Promo Video"
+]);
+
+// Strict XSS sanitizer for all user/storage-sourced text
+function escapeHTML(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function clampRating(val) {
+  const n = parseInt(val, 10);
+  if (Number.isNaN(n)) return 5;
+  return Math.min(5, Math.max(1, n));
+}
 
 // =========================================================================
 // BILINGUAL DICTIONARY (Proper International English + Hinglish)
@@ -509,7 +534,7 @@ const SIM_FLOWS = {
 };
 
 // =========================================================================
-// STATE & HELPERS
+// STATE & SAFE STORAGE PARSING
 // =========================================================================
 let currentLang = "en";
 try {
@@ -521,11 +546,27 @@ let currentRoute = "home";
 let activeSimKey = "dental";
 let activeStoreCat = "all";
 let selectedStar = 5;
+let lastReviewSubmitAt = 0;
+
 let reviews = [];
 try {
   const savedRev = localStorage.getItem("nexaflow_reviews");
-  if (savedRev) reviews = JSON.parse(savedRev);
-} catch (e) {}
+  if (savedRev) {
+    const parsed = JSON.parse(savedRev);
+    if (Array.isArray(parsed)) {
+      reviews = parsed.slice(0, 50).map(r => ({
+        name: String(r.name || "").slice(0, 60),
+        biz: String(r.biz || "").slice(0, 80),
+        service: ALLOWED_SERVICES.has(r.service) ? r.service : "WhatsApp Automation",
+        rating: clampRating(r.rating),
+        text: String(r.text || "").slice(0, 500),
+        date: String(r.date || "").slice(0, 30)
+      })).filter(r => r.name && r.biz && r.text);
+    }
+  }
+} catch (e) {
+  reviews = [];
+}
 
 let toastTimer = null;
 function showToast(msg) {
@@ -544,7 +585,7 @@ function openWhatsApp(type) {
     founder: "Hi Raman, I viewed your Founder Profile on NexaFlow Studio and would like to connect directly.",
     security: "Hi Raman, I'd like to know more about the 100% private database & official WhatsApp setup."
   };
-  const text = msgs[type] || type || msgs.default;
+  const text = msgs[type] || String(type || msgs.default).slice(0, 300);
   window.open(`https://wa.me/${cleanNum}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
 }
 
@@ -574,19 +615,21 @@ function navigateTo(route, pushHash = true) {
 // LANGUAGE ENGINE (EN / HINGLISH)
 // =========================================================================
 function applyLanguage(lang) {
-  currentLang = lang;
-  try { localStorage.setItem("nexaflow_lang", lang); } catch (e) {}
-  document.getElementById("langEn").classList.toggle("active", lang === "en");
-  document.getElementById("langHi").classList.toggle("active", lang === "hi");
+  currentLang = lang === "hi" ? "hi" : "en";
+  try { localStorage.setItem("nexaflow_lang", currentLang); } catch (e) {}
+  document.getElementById("langEn").classList.toggle("active", currentLang === "en");
+  document.getElementById("langHi").classList.toggle("active", currentLang === "hi");
 
-  const dict = I18N[lang];
+  const dict = I18N[currentLang];
   document.querySelectorAll("[data-i18n]").forEach(el => {
     const key = el.dataset.i18n;
-    if (dict[key]) el.innerHTML = dict[key];
+    if (Object.prototype.hasOwnProperty.call(dict, key)) {
+      el.innerHTML = dict[key];
+    }
   });
 
   document.getElementById("simInput").placeholder =
-    lang === "en" ? "Type 'price', 'slot', or 'demo'..." : "Type karo 'price', 'slot', ya 'demo'...";
+    currentLang === "en" ? "Type 'price', 'slot', or 'demo'..." : "Type karo 'price', 'slot', ya 'demo'...";
 
   renderStore();
   renderReviews();
@@ -634,8 +677,8 @@ function runSimulation(key) {
 function appendBubble(from, text) {
   const box = document.getElementById("simChat");
   const row = document.createElement("div");
-  row.className = `msg-row ${from}`;
-  const safe = text.replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\n/g, "<br>");
+  row.className = `msg-row ${from === "user" ? "user" : "bot"}`;
+  const safe = escapeHTML(text).replace(/\n/g, "<br>");
   row.innerHTML = from === "user"
     ? `<div class="bubble user">${safe}</div>`
     : `<div class="bubble bot"><div class="bubble-lbl">NEXAFLOW BOT • Instant</div>${safe}</div>`;
@@ -657,15 +700,15 @@ function renderStore() {
         <div>
           <div class="prod-top">
             <div class="srv-icon">${p.symbol}</div>
-            <span class="prod-badge">${p.badge}</span>
+            <span class="prod-badge">${escapeHTML(p.badge)}</span>
           </div>
-          <h3 class="prod-title">${content.title}</h3>
-          <p class="prod-desc">${content.desc}</p>
-          <div class="prod-ideal"><strong>${dict.best_for}</strong> ${content.ideal}</div>
+          <h3 class="prod-title">${escapeHTML(content.title)}</h3>
+          <p class="prod-desc">${escapeHTML(content.desc)}</p>
+          <div class="prod-ideal"><strong>${escapeHTML(dict.best_for)}</strong> ${escapeHTML(content.ideal)}</div>
         </div>
         <div class="prod-actions">
-          <button data-preview="${p.id}" class="btn btn-secondary btn-sm preview-btn">${dict.preview_btn}</button>
-          <button data-order="${p.id}" class="btn btn-primary btn-sm order-btn">${dict.order_btn}</button>
+          <button data-preview="${escapeHTML(p.id)}" class="btn btn-secondary btn-sm preview-btn">${escapeHTML(dict.preview_btn)}</button>
+          <button data-order="${escapeHTML(p.id)}" class="btn btn-primary btn-sm order-btn">${escapeHTML(dict.order_btn)}</button>
         </div>
       </div>
     `;
@@ -683,16 +726,16 @@ function openProductModal(prod) {
     : `"${c.title}" WhatsApp Par Request Karo`;
 
   body.innerHTML = `
-    <span class="prod-badge" style="display:inline-block;margin-bottom:8px;">${prod.badge}</span>
-    <h3 class="modal-h3">${c.title}</h3>
-    <p class="modal-sub" style="margin-top:6px;font-size:13.5px;color:#d4d4d8;">${c.desc}</p>
+    <span class="prod-badge" style="display:inline-block;margin-bottom:8px;">${escapeHTML(prod.badge)}</span>
+    <h3 class="modal-h3">${escapeHTML(c.title)}</h3>
+    <p class="modal-sub" style="margin-top:6px;font-size:13.5px;color:#d4d4d8;">${escapeHTML(c.desc)}</p>
     <div style="margin-top:16px;display:flex;flex-direction:column;gap:8px;">
-      ${c.features.map(f => `<div style="padding:10px 12px;border-radius:10px;background:#0b0b0e;border:1px solid rgba(255,255,255,0.08);font-size:13px;color:#e4e4e7;"><span style="color:#22c55e;margin-right:8px;font-weight:800;">✓</span>${f}</div>`).join("")}
+      ${c.features.map(f => `<div style="padding:10px 12px;border-radius:10px;background:#0b0b0e;border:1px solid rgba(255,255,255,0.08);font-size:13px;color:#e4e4e7;"><span style="color:#22c55e;margin-right:8px;font-weight:800;">✓</span>${escapeHTML(f)}</div>`).join("")}
     </div>
     <div style="margin-top:14px;padding:11px 13px;border-radius:10px;background:rgba(34,197,94,0.12);border:1px solid rgba(34,197,94,0.28);font-size:12.5px;color:#bbf7d0;">
       ${pilotNote}
     </div>
-    <button id="modalOrderBtn" class="btn btn-primary btn-full" style="margin-top:14px;">${btnText}</button>
+    <button id="modalOrderBtn" class="btn btn-primary btn-full" style="margin-top:14px;">${escapeHTML(btnText)}</button>
   `;
   document.getElementById("productModal").classList.add("open");
   document.getElementById("modalOrderBtn").addEventListener("click", () => {
@@ -701,7 +744,7 @@ function openProductModal(prod) {
 }
 
 // =========================================================================
-// VERIFIED CLIENT REVIEWS
+// VERIFIED CLIENT REVIEWS (HARDENED AGAINST STORED XSS & DOS)
 // =========================================================================
 function renderReviews() {
   const grid = document.getElementById("reviewsGrid");
@@ -715,9 +758,9 @@ function renderReviews() {
     grid.innerHTML = `
       <div class="card review-empty">
         <div style="font-size:26px;color:#22c55e;margin-bottom:6px;">★</div>
-        <h3 style="font-size:17px;font-weight:700;color:#fff;">${dict.empty_rev_t}</h3>
-        <p style="font-size:13px;color:#a1a1aa;max-width:440px;margin:6px auto 16px;">${dict.empty_rev_d}</p>
-        <button id="emptyWriteReviewBtn" class="btn btn-primary">${dict.empty_rev_b}</button>
+        <h3 style="font-size:17px;font-weight:700;color:#fff;">${escapeHTML(dict.empty_rev_t)}</h3>
+        <p style="font-size:13px;color:#a1a1aa;max-width:440px;margin:6px auto 16px;">${escapeHTML(dict.empty_rev_d)}</p>
+        <button id="emptyWriteReviewBtn" class="btn btn-primary">${escapeHTML(dict.empty_rev_b)}</button>
       </div>
     `;
     document.getElementById("emptyWriteReviewBtn").addEventListener("click", () => {
@@ -726,28 +769,32 @@ function renderReviews() {
     return;
   }
 
-  const avg = (reviews.reduce((a, r) => a + r.rating, 0) / reviews.length).toFixed(1);
+  const avg = (reviews.reduce((a, r) => a + clampRating(r.rating), 0) / reviews.length).toFixed(1);
   avgEl.textContent = `${avg} ★`;
   countEl.textContent = `${reviews.length} Verified Review${reviews.length > 1 ? "s" : ""}`;
 
-  grid.innerHTML = reviews.map(r => `
-    <div class="card review-card">
-      <div>
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
-          <div style="color:#f59e0b;font-size:14px;">${"★".repeat(r.rating)}${"☆".repeat(5 - r.rating)}</div>
-          <span class="prod-badge">${r.service}</span>
-        </div>
-        <p style="font-size:13.5px;color:#e4e4e7;line-height:1.55;">"${r.text.replace(/</g, "&lt;")}"</p>
-      </div>
-      <div style="padding-top:10px;border-top:1px solid rgba(255,255,255,0.08);display:flex;justify-content:space-between;align-items:center;">
+  grid.innerHTML = reviews.map(r => {
+    const stars = clampRating(r.rating);
+    const safeSrv = ALLOWED_SERVICES.has(r.service) ? r.service : "WhatsApp Automation";
+    return `
+      <div class="card review-card">
         <div>
-          <div style="font-size:13px;font-weight:700;color:#fff;">${r.name.replace(/</g, "&lt;")}</div>
-          <div style="font-size:11.5px;color:#a1a1aa;">${r.biz.replace(/</g, "&lt;")}</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+            <div style="color:#f59e0b;font-size:14px;">${"★".repeat(stars)}${"☆".repeat(5 - stars)}</div>
+            <span class="prod-badge">${escapeHTML(safeSrv)}</span>
+          </div>
+          <p style="font-size:13.5px;color:#e4e4e7;line-height:1.55;">"${escapeHTML(r.text)}"</p>
         </div>
-        <span style="font-size:11px;color:#71717a;">${r.date}</span>
+        <div style="padding-top:10px;border-top:1px solid rgba(255,255,255,0.08);display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <div style="font-size:13px;font-weight:700;color:#fff;">${escapeHTML(r.name)}</div>
+            <div style="font-size:11.5px;color:#a1a1aa;">${escapeHTML(r.biz)}</div>
+          </div>
+          <span style="font-size:11px;color:#71717a;">${escapeHTML(r.date)}</span>
+        </div>
       </div>
-    </div>
-  `).join("");
+    `;
+  }).join("");
 }
 
 // =========================================================================
@@ -803,7 +850,6 @@ function initServiceBackground() {
       currentRoute === "store" ? "245, 158, 11" :
       "34, 197, 94";
 
-    // Flowing automation pipelines (WhatsApp / AI data streams)
     packets.forEach(p => {
       ctx.beginPath();
       for (let x = 0; x <= w; x += 40) {
@@ -815,7 +861,6 @@ function initServiceBackground() {
       ctx.lineWidth = 1;
       ctx.stroke();
 
-      // Travelling message/data pulse along the pipeline
       p.x += p.speed;
       if (p.x > w + 30) p.x = -30;
       const py = p.y + Math.sin(p.x * p.freq + t + p.phase) * p.amp;
@@ -828,13 +873,12 @@ function initServiceBackground() {
       ctx.arc(p.x, py, 16, 0, Math.PI * 2);
       ctx.fill();
 
-      ctx.fillStyle = `rgba(255, 255, 255, 0.75)`;
+      ctx.fillStyle = "rgba(255, 255, 255, 0.75)";
       ctx.beginPath();
       ctx.arc(p.x, py, 2, 0, Math.PI * 2);
       ctx.fill();
     });
 
-    // Floating subtle service glyphs ({ }, ▶, ⚡, ✓)
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     glyphs.forEach(g => {
@@ -857,10 +901,41 @@ function initServiceBackground() {
 }
 
 // =========================================================================
+// CSP-SAFE IMAGE FALLBACKS (NO INLINE ONERROR ATTRIBUTES)
+// =========================================================================
+function bindImageFallbacks() {
+  const logoImg = document.getElementById("brandLogoImg");
+  const logoFallback = document.getElementById("brandLogoFallback");
+  if (logoImg && logoFallback) {
+    logoImg.addEventListener("error", () => {
+      logoImg.classList.add("hidden");
+      logoFallback.classList.remove("hidden");
+    });
+  }
+
+  const avatarImg = document.getElementById("founderAvatarImg");
+  const avatarFallback = document.getElementById("founderAvatarFallback");
+  if (avatarImg && avatarFallback) {
+    avatarImg.addEventListener("error", () => {
+      avatarImg.classList.add("hidden");
+      avatarFallback.classList.remove("hidden");
+    });
+  }
+
+  const coverImg = document.getElementById("founderCoverImg");
+  if (coverImg) {
+    coverImg.addEventListener("error", () => {
+      coverImg.classList.add("hidden");
+    });
+  }
+}
+
+// =========================================================================
 // BOOTSTRAP
 // =========================================================================
 document.addEventListener("DOMContentLoaded", () => {
-  // Route buttons (Top nav, Quick cards, Mobile bottom nav)
+  bindImageFallbacks();
+
   document.addEventListener("click", e => {
     const routeEl = e.target.closest("[data-route]");
     if (routeEl) {
@@ -873,7 +948,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // Hash navigation support (for direct links like #reviews or #profile)
   const initialHash = (window.location.hash || "").replace("#", "");
   navigateTo(VALID_ROUTES.includes(initialHash) ? initialHash : "home", false);
   window.addEventListener("hashchange", () => {
@@ -881,11 +955,9 @@ document.addEventListener("DOMContentLoaded", () => {
     if (VALID_ROUTES.includes(h)) navigateTo(h, false);
   });
 
-  // Language switcher
   document.getElementById("langEn").addEventListener("click", () => applyLanguage("en"));
   document.getElementById("langHi").addEventListener("click", () => applyLanguage("hi"));
 
-  // Founder Profile Tabs
   document.getElementById("profileTabs").addEventListener("click", e => {
     const tab = e.target.closest(".fb-tab");
     if (!tab) return;
@@ -907,7 +979,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // Simulator controls
   document.getElementById("simButtons").addEventListener("click", e => {
     const btn = e.target.closest(".sim-tab");
     if (btn) runSimulation(btn.dataset.sim);
@@ -916,7 +987,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("simForm").addEventListener("submit", e => {
     e.preventDefault();
     const inp = document.getElementById("simInput");
-    const val = inp.value.trim();
+    const val = inp.value.trim().slice(0, 200);
     if (!val) return;
     appendBubble("user", val);
     inp.value = "";
@@ -942,7 +1013,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 340);
   });
 
-  // Store filters & clicks
   document.getElementById("storeFilters").addEventListener("click", e => {
     const btn = e.target.closest(".filter-btn");
     if (!btn) return;
@@ -967,7 +1037,6 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("productModal").classList.remove("open");
   });
 
-  // Reviews modal
   document.getElementById("openReviewModalBtn").addEventListener("click", () => {
     document.getElementById("reviewModal").classList.add("open");
   });
@@ -978,7 +1047,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("starPicker").addEventListener("click", e => {
     const btn = e.target.closest(".star-btn");
     if (!btn) return;
-    selectedStar = Number(btn.dataset.star);
+    selectedStar = clampRating(btn.dataset.star);
     document.querySelectorAll(".star-btn").forEach(s => {
       s.classList.toggle("off", Number(s.dataset.star) > selectedStar);
     });
@@ -987,16 +1056,30 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.getElementById("reviewForm").addEventListener("submit", e => {
     e.preventDefault();
-    const name = document.getElementById("revName").value.trim();
-    const biz = document.getElementById("revBiz").value.trim();
-    const service = document.getElementById("revService").value;
-    const text = document.getElementById("revText").value.trim();
+    const now = Date.now();
+    if (now - lastReviewSubmitAt < 10000) {
+      showToast("Please wait a few seconds before submitting again.");
+      return;
+    }
+
+    const name = document.getElementById("revName").value.trim().slice(0, 60);
+    const biz = document.getElementById("revBiz").value.trim().slice(0, 80);
+    const rawSrv = document.getElementById("revService").value;
+    const service = ALLOWED_SERVICES.has(rawSrv) ? rawSrv : "WhatsApp Automation";
+    const text = document.getElementById("revText").value.trim().slice(0, 500);
     if (!name || !biz || !text) return;
 
+    lastReviewSubmitAt = now;
     reviews.unshift({
-      id: Date.now(), name, biz, service, rating: selectedStar, text,
+      name,
+      biz,
+      service,
+      rating: clampRating(selectedStar),
+      text,
       date: new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })
     });
+    reviews = reviews.slice(0, 50);
+
     try { localStorage.setItem("nexaflow_reviews", JSON.stringify(reviews)); } catch (err) {}
     renderReviews();
     document.getElementById("reviewModal").classList.remove("open");
@@ -1011,7 +1094,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // Init language & service background
   applyLanguage(currentLang);
   initServiceBackground();
 });

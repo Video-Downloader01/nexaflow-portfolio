@@ -3,7 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#09090b" />
   <title>NexaFlow Studio — WhatsApp Automation, Websites &amp; 3D Ad Videos</title>
+  <meta name="description" content="Founded by Raman (Ex-Indian Army). 24/7 WhatsApp booking bots, AI workflows, fast business websites &amp; 3D story promo videos. Start a 7-day free pilot." />
+
+  <!-- Browser Tab Favicon & Apple Touch Icon -->
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="apple-touch-icon" href="logo.png" />
+
+  <!-- WhatsApp, Instagram, LinkedIn & Social Link Preview (Open Graph) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="NexaFlow Studio" />
+  <meta property="og:url" content="https://nexaflow-portfolio-nine.vercel.app/" />
+  <meta property="og:title" content="NexaFlow Studio — WhatsApp Automation, Websites &amp; 3D Ad Videos" />
+  <meta property="og:description" content="Founded by Raman (Ex-Indian Army). 24/7 WhatsApp booking bots, AI workflows, fast websites &amp; 3D story promo videos. 7-Day Free Pilot." />
+  <meta property="og:image" content="https://nexaflow-portfolio-nine.vercel.app/logo.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="1200" />
+
+  <!-- Twitter / X Preview Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="NexaFlow Studio — WhatsApp Automation, Websites &amp; 3D Ad Videos" />
+  <meta name="twitter:description" content="Founded by Raman (Ex-Indian Army). 24/7 WhatsApp bots, AI workflows, websites &amp; 3D story ads." />
+  <meta name="twitter:image" content="https://nexaflow-portfolio-nine.vercel.app/logo.png" />
+
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -21,8 +45,8 @@
     <div class="container topbar-inner">
       <button class="brand" data-route="home" aria-label="NexaFlow Studio Home">
         <div class="brand-mark">
-          <!-- Apna generated logo save karke use karna ho to: <img src="logo.png" alt="NexaFlow Studio" /> -->
-          <svg viewBox="0 0 40 40" width="26" height="26" fill="none" aria-hidden="true">
+          <img id="brandLogoImg" src="logo.png" alt="NexaFlow Studio Logo" />
+          <svg id="brandLogoFallback" class="hidden" viewBox="0 0 40 40" width="26" height="26" fill="none" aria-hidden="true">
             <defs>
               <linearGradient id="nfGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stop-color="#f8fafc"/>
@@ -90,7 +114,6 @@
               <button class="btn btn-ghost" data-route="profile" data-i18n="cta_founder">Meet Founder</button>
             </div>
 
-            <!-- Compact Metrics -->
             <div class="stat-strip">
               <div class="stat-box">
                 <div class="stat-num">&lt; 5s</div>
@@ -133,8 +156,8 @@
 
             <div id="simChat" class="sim-chat"></div>
 
-            <form id="simForm" class="sim-form">
-              <input id="simInput" class="input" type="text" placeholder="Type 'price', 'slot', or 'demo'..." />
+            <form id="simForm" class="sim-form" autocomplete="off">
+              <input id="simInput" class="input" type="text" maxlength="200" placeholder="Type 'price', 'slot', or 'demo'..." />
               <button type="submit" class="btn btn-primary btn-icon-only" aria-label="Send message">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
               </button>
@@ -172,9 +195,10 @@
     <section id="page-profile" class="page-view" data-page="profile">
       <div class="container page-pad">
         <div class="fb-profile-shell card">
-          <!-- Cover Banner -->
+          <!-- Cover Banner Image (21:9 studio banner) -->
           <div class="fb-cover">
-            <div class="fb-cover-grid"></div>
+            <img id="founderCoverImg" src="founder-cover.png" alt="NexaFlow Studio Workspace" class="fb-cover-img" />
+            <div class="fb-cover-vignette"></div>
             <div class="fb-cover-badge">
               <span>NEXAFLOW STUDIO</span>
               <span class="sep">•</span>
@@ -185,9 +209,9 @@
           <!-- Profile Header Row -->
           <div class="fb-header">
             <div class="fb-header-left">
-              <div class="fb-avatar" title="NexaFlow Studio Founder">
-                <!-- Baad me apni photo lagane ke liye: <img src="raman.jpg" alt="Raman" /> -->
-                <span class="fb-avatar-monogram">R</span>
+              <div class="fb-avatar" title="Raman — Founder, NexaFlow Studio">
+                <img id="founderAvatarImg" src="founder-avatar.png" alt="Raman — Founder of NexaFlow Studio" />
+                <span id="founderAvatarFallback" class="fb-avatar-monogram hidden">R</span>
                 <span class="fb-online-dot" title="Available for projects"></span>
               </div>
               <div class="fb-identity">
@@ -223,7 +247,6 @@
 
         <!-- Facebook-Style 2-Column Body -->
         <div class="fb-body-grid">
-          <!-- Left Sticky Intro Column -->
           <aside class="card fb-intro">
             <h2 class="fb-col-title" data-i18n="prof_intro_title">Intro</h2>
             <p class="fb-bio" data-i18n="prof_bio">
@@ -231,26 +254,11 @@
             </p>
 
             <ul class="fb-details">
-              <li>
-                <span class="fb-ico">💼</span>
-                <span data-i18n="prof_d1">Founder &amp; Owner at <strong>NexaFlow Studio</strong></span>
-              </li>
-              <li>
-                <span class="fb-ico">🎖️</span>
-                <span data-i18n="prof_d2">Former <strong>Indian Army (Agniveer)</strong></span>
-              </li>
-              <li>
-                <span class="fb-ico">📍</span>
-                <span data-i18n="prof_d3">Based in <strong>Hisar, Haryana, India</strong></span>
-              </li>
-              <li>
-                <span class="fb-ico">🌍</span>
-                <span data-i18n="prof_d4">Working with clients in <strong>India, UAE &amp; Global</strong></span>
-              </li>
-              <li>
-                <span class="fb-ico">✉️</span>
-                <a href="mailto:ramandhuwan7520@gmail.com" class="link-clean">ramandhuwan7520@gmail.com</a>
-              </li>
+              <li><span class="fb-ico">💼</span><span data-i18n="prof_d1">Founder &amp; Owner at <strong>NexaFlow Studio</strong></span></li>
+              <li><span class="fb-ico">🎖️</span><span data-i18n="prof_d2">Former <strong>Indian Army (Agniveer)</strong></span></li>
+              <li><span class="fb-ico">📍</span><span data-i18n="prof_d3">Based in <strong>Hisar, Haryana, India</strong></span></li>
+              <li><span class="fb-ico">🌍</span><span data-i18n="prof_d4">Working with clients in <strong>India, UAE &amp; Global</strong></span></li>
+              <li><span class="fb-ico">✉️</span><a href="mailto:ramandhuwan7520@gmail.com" class="link-clean">ramandhuwan7520@gmail.com</a></li>
             </ul>
 
             <div class="fb-contact-row">
@@ -262,9 +270,7 @@
             </div>
           </aside>
 
-          <!-- Right Dynamic Feed Column -->
           <div class="fb-feed">
-            <!-- Profile Tab 1: Overview / Story Feed -->
             <div id="ptab-overview" class="ptab-panel active">
               <article class="card feed-post">
                 <div class="post-head">
@@ -299,7 +305,6 @@
               </article>
             </div>
 
-            <!-- Profile Tab 2: What We Built -->
             <div id="ptab-built" class="ptab-panel">
               <div class="built-cards-grid">
                 <div class="card built-card">
@@ -325,43 +330,29 @@
               </div>
             </div>
 
-            <!-- Profile Tab 3: How I Work -->
             <div id="ptab-standards" class="ptab-panel">
               <div class="card standards-card">
                 <h3 data-i18n="std_title">4 Clear Standards on Every Project</h3>
                 <div class="std-list">
                   <div class="std-item">
                     <span class="std-num">01</span>
-                    <div>
-                      <h4 data-i18n="std_1_t">Free Custom Demo First</h4>
-                      <p data-i18n="std_1_d">See a 60-second working demo built around your exact business name before spending a single rupee.</p>
-                    </div>
+                    <div><h4 data-i18n="std_1_t">Free Custom Demo First</h4><p data-i18n="std_1_d">See a 60-second working demo built around your exact business name before spending a single rupee.</p></div>
                   </div>
                   <div class="std-item">
                     <span class="std-num">02</span>
-                    <div>
-                      <h4 data-i18n="std_2_t">7-Day Free Live Pilot</h4>
-                      <p data-i18n="std_2_d">Test the system with real inquiries and real customers for 7 days. Continue only when you see clear ROI.</p>
-                    </div>
+                    <div><h4 data-i18n="std_2_t">7-Day Free Live Pilot</h4><p data-i18n="std_2_d">Test the system with real inquiries and real customers for 7 days. Continue only when you see clear ROI.</p></div>
                   </div>
                   <div class="std-item">
                     <span class="std-num">03</span>
-                    <div>
-                      <h4 data-i18n="std_3_t">100% Private Client Data</h4>
-                      <p data-i18n="std_3_d">Your patient, student, or buyer records stay inside your own encrypted database with full export control.</p>
-                    </div>
+                    <div><h4 data-i18n="std_3_t">100% Private Client Data</h4><p data-i18n="std_3_d">Your patient, student, or buyer records stay inside your own encrypted database with full export control.</p></div>
                   </div>
                   <div class="std-item">
                     <span class="std-num">04</span>
-                    <div>
-                      <h4 data-i18n="std_4_t">Direct Founder Support</h4>
-                      <p data-i18n="std_4_d">One direct WhatsApp tap connects you straight to me for tweaks, updates, or new workflow requests.</p>
-                    </div>
+                    <div><h4 data-i18n="std_4_t">Direct Founder Support</h4><p data-i18n="std_4_d">One direct WhatsApp tap connects you straight to me for tweaks, updates, or new workflow requests.</p></div>
                   </div>
                 </div>
               </div>
             </div>
-
           </div>
         </div>
       </div>
@@ -377,26 +368,10 @@
         </div>
 
         <div class="grid-4">
-          <div class="card srv-card">
-            <div class="srv-icon">💬</div>
-            <h3 data-i18n="s1_t">WhatsApp Automation</h3>
-            <p data-i18n="s1_d">24/7 instant replies, automatic slot booking, fee or sitting reminders, and 6-month repeat customer recall with zero ad spend.</p>
-          </div>
-          <div class="card srv-card">
-            <div class="srv-icon">⚡</div>
-            <h3 data-i18n="s2_t">AI Workflow Systems</h3>
-            <p data-i18n="s2_d">Smart workflows that qualify incoming leads, sync cleanly to Google Sheets or CRM, and alert your team automatically.</p>
-          </div>
-          <div class="card srv-card">
-            <div class="srv-icon">🌐</div>
-            <h3 data-i18n="s3_t">Fast Business Websites</h3>
-            <p data-i18n="s3_d">Clean, mobile-first websites, booking pages, and admin portals engineered to load instantly and convert Maps visitors.</p>
-          </div>
-          <div class="card srv-card">
-            <div class="srv-icon">🎬</div>
-            <h3 data-i18n="s4_t">3D Story &amp; Promo Videos</h3>
-            <p data-i18n="s4_d">Custom 9:16 3D Pixar-style story ads and word-synced documentary demos in Hindi or English for WhatsApp, Reels &amp; Shorts.</p>
-          </div>
+          <div class="card srv-card"><div class="srv-icon">💬</div><h3 data-i18n="s1_t">WhatsApp Automation</h3><p data-i18n="s1_d">24/7 instant replies, automatic slot booking, fee or sitting reminders, and 6-month repeat customer recall with zero ad spend.</p></div>
+          <div class="card srv-card"><div class="srv-icon">⚡</div><h3 data-i18n="s2_t">AI Workflow Systems</h3><p data-i18n="s2_d">Smart workflows that qualify incoming leads, sync cleanly to Google Sheets or CRM, and alert your team automatically.</p></div>
+          <div class="card srv-card"><div class="srv-icon">🌐</div><h3 data-i18n="s3_t">Fast Business Websites</h3><p data-i18n="s3_d">Clean, mobile-first websites, booking pages, and admin portals engineered to load instantly and convert Maps visitors.</p></div>
+          <div class="card srv-card"><div class="srv-icon">🎬</div><h3 data-i18n="s4_t">3D Story &amp; Promo Videos</h3><p data-i18n="s4_d">Custom 9:16 3D Pixar-style story ads and word-synced documentary demos in Hindi or English for WhatsApp, Reels &amp; Shorts.</p></div>
         </div>
 
         <div class="split-2" style="margin-top:24px;">
@@ -404,27 +379,9 @@
             <div class="kicker" data-i18n="proc_kicker">HOW IT WORKS</div>
             <h2 class="panel-h2" data-i18n="proc_title">From Idea to Live System in 3 Steps</h2>
             <div class="step-list">
-              <div class="step-row">
-                <span class="step-badge">01</span>
-                <div>
-                  <h4 data-i18n="st1_t">60-Second Custom Video Demo</h4>
-                  <p data-i18n="st1_d">We show you a tailored demo using your exact business name and workflow — completely free.</p>
-                </div>
-              </div>
-              <div class="step-row">
-                <span class="step-badge">02</span>
-                <div>
-                  <h4 data-i18n="st2_t">10-Minute Setup Call</h4>
-                  <p data-i18n="st2_d">We map your services, timings, rates, and staff flow so everything matches how you actually operate.</p>
-                </div>
-              </div>
-              <div class="step-row">
-                <span class="step-badge">03</span>
-                <div>
-                  <h4 data-i18n="st3_t">7-Day Free Live Pilot</h4>
-                  <p data-i18n="st3_d">Run the live system with real customers for 7 days. Move forward only when you see measurable results.</p>
-                </div>
-              </div>
+              <div class="step-row"><span class="step-badge">01</span><div><h4 data-i18n="st1_t">60-Second Custom Video Demo</h4><p data-i18n="st1_d">We show you a tailored demo using your exact business name and workflow — completely free.</p></div></div>
+              <div class="step-row"><span class="step-badge">02</span><div><h4 data-i18n="st2_t">10-Minute Setup Call</h4><p data-i18n="st2_d">We map your services, timings, rates, and staff flow so everything matches how you actually operate.</p></div></div>
+              <div class="step-row"><span class="step-badge">03</span><div><h4 data-i18n="st3_t">7-Day Free Live Pilot</h4><p data-i18n="st3_d">Run the live system with real customers for 7 days. Move forward only when you see measurable results.</p></div></div>
             </div>
           </div>
 
@@ -554,15 +511,15 @@
       <h3 class="modal-h3" data-i18n="rm_title">Submit Your Client Review</h3>
       <p class="modal-sub" data-i18n="rm_sub">Share your real experience working with NexaFlow Studio.</p>
 
-      <form id="reviewForm" style="margin-top:16px;">
+      <form id="reviewForm" style="margin-top:16px;" autocomplete="off">
         <div class="form-row-2">
           <div class="form-group">
             <label data-i18n="rm_name">Your Name *</label>
-            <input id="revName" class="input" required type="text" placeholder="e.g. Dr. Amit Verma" />
+            <input id="revName" class="input" required type="text" maxlength="60" placeholder="e.g. Dr. Amit Verma" />
           </div>
           <div class="form-group">
             <label data-i18n="rm_biz">Business &amp; City *</label>
-            <input id="revBiz" class="input" required type="text" placeholder="e.g. Smile Care, Hisar" />
+            <input id="revBiz" class="input" required type="text" maxlength="80" placeholder="e.g. Smile Care, Hisar" />
           </div>
         </div>
 
@@ -590,7 +547,7 @@
 
         <div class="form-group">
           <label data-i18n="rm_text">Your Review *</label>
-          <textarea id="revText" class="input" required rows="3" placeholder="How did our work help your business?"></textarea>
+          <textarea id="revText" class="input" required rows="3" maxlength="500" placeholder="How did our work help your business?"></textarea>
         </div>
 
         <button type="submit" class="btn btn-primary btn-full" style="margin-top:16px;" data-i18n="rm_btn">Publish Review</button>
