@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexaFlow Studio — WhatsApp Automation, AI Systems & Websites</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            navy: { 950: '#040914', 900: '#071122', 800: '#0d1b33', 700: '#162847' }
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- Interactive Neural Background -->
+  <canvas id="bgCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-60"></canvas>
+  <div class="aurora-blob w-96 h-96 bg-emerald-500 top-[-80px] left-[-80px]"></div>
+  <div class="aurora-blob w-[420px] h-[420px] bg-sky-500 bottom-[10%] right-[-100px]" style="animation-delay: -5s;"></div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-20 right-4 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-emerald-500/95 text-slate-950 font-semibold text-sm shadow-2xl border border-emerald-300">
+    <i data-lucide="check-circle-2" class="w-4 h-4 shrink-0"></i>
+    <span id="toastText">Done!</span>
+  </div>
+
+  <!-- Sticky Navbar -->
+  <header class="sticky top-0 z-40 backdrop-blur-xl bg-navy-950/75 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2.5 group shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center shadow-lg shadow-emerald-500/25 group-hover:scale-105 transition">
+          <i data-lucide="zap" class="w-5 h-5 text-slate-950"></i>
+        </div>
+        <div>
+          <span class="font-extrabold tracking-tight text-white text-lg leading-none block">NEXA<span class="text-emerald-400">FLOW</span></span>
+          <span class="text-[10px] uppercase tracking-widest text-slate-400 font-semibold block">Automation Studio</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="#services" class="hover:text-emerald-400 transition">Services</a>
+        <a href="#store" class="hover:text-emerald-400 transition flex items-center gap-1.5">
+          Solutions Store
+          <span class="px-1.5 py-0.5 text-[10px] font-bold bg-emerald-500/20 text-emerald-300 rounded-md border border-emerald-500/30">6 Ready</span>
+        </a>
+        <a href="#process" class="hover:text-emerald-400 transition">Process &amp; Security</a>
+        <a href="#reviews" class="hover:text-emerald-400 transition">Client Reviews</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button id="navWhatsAppBtn" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition shadow-lg shadow-emerald-500/25">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span>Start 7-Day Free Pilot</span>
+        </button>
+        <button id="mobileMenuBtn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg bg-white/5 border border-white/10 text-slate-200">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-white/10 bg-navy-950/95 px-4 py-4 space-y-3">
+      <a href="#services" class="mobile-nav-link block py-2 text-slate-200 font-medium">Services</a>
+      <a href="#store" class="mobile-nav-link block py-2 text-slate-200 font-medium">Solutions Store (6 Ready)</a>
+      <a href="#process" class="mobile-nav-link block py-2 text-slate-200 font-medium">Process &amp; Security</a>
+      <a href="#reviews" class="mobile-nav-link block py-2 text-slate-200 font-medium">Client Reviews</a>
+      <button id="mobileWhatsAppBtn" class="w-full py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-bold text-sm flex items-center justify-center gap-2">
+        <i data-lucide="message-circle" class="w-4 h-4"></i>
+        Start 7-Day Free Pilot
+      </button>
+    </div>
+  </header>
+
+  <main id="top" class="relative z-10">
+    <!-- HERO SECTION -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 lg:pt-20 lg:pb-24">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-400/30 text-emerald-300 text-xs font-semibold tracking-wide">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+            <span>FOUNDED BY RAMAN • HISAR, INDIA &amp; GLOBAL BUSINESSES</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.08] text-white">
+            24/7 <span class="shimmer-text">WhatsApp &amp; AI Automation</span> for Local Businesses
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed">
+            At <strong class="text-white">NexaFlow Studio</strong>, I build custom WhatsApp Smart Systems, AI workflows, mobile-fast websites, and 3D story promo videos that stop missed leads, automate bookings &amp; reminders, and grow repeat visits — with zero extra staff.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3.5 pt-2">
+            <button id="heroPilotBtn" class="pulse-ring inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 font-extrabold text-sm sm:text-base transition shadow-xl shadow-emerald-500/25">
+              <i data-lucide="message-circle" class="w-5 h-5"></i>
+              <span>Start 7-Day Free Pilot</span>
+            </button>
+            <a href="#store" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-white font-semibold text-sm sm:text-base transition">
+              <i data-lucide="shopping-bag" class="w-4 h-4 text-emerald-400"></i>
+              <span>Explore Solutions Store</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4">
+            <div class="glass-card rounded-xl p-3.5">
+              <div class="text-xl sm:text-2xl font-black text-emerald-400">&lt; 5 sec</div>
+              <div class="text-xs text-slate-400 mt-0.5">24/7 Auto Reply</div>
+            </div>
+            <div class="glass-card rounded-xl p-3.5">
+              <div class="text-xl sm:text-2xl font-black text-white">6 Ready</div>
+              <div class="text-xs text-slate-400 mt-0.5">Industry Systems</div>
+            </div>
+            <div class="glass-card rounded-xl p-3.5">
+              <div class="text-xl sm:text-2xl font-black text-sky-400">100%</div>
+              <div class="text-xs text-slate-400 mt-0.5">Private Data DB</div>
+            </div>
+            <div class="glass-card rounded-xl p-3.5">
+              <div class="text-xl sm:text-2xl font-black text-amber-400">7 Days</div>
+              <div class="text-xs text-slate-400 mt-0.5">Free Live Pilot</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive WhatsApp AI Simulator -->
+        <div class="lg:col-span-5">
+          <div class="glass-card rounded-3xl p-4 sm:p-5 border border-emerald-400/25 shadow-2xl">
+            <div class="flex items-center justify-between pb-3.5 mb-3.5 border-b border-white/10">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-300">
+                  <i data-lucide="bot" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <div class="text-sm font-bold text-white flex items-center gap-1.5">
+                    <span>Live WhatsApp AI Demo</span>
+                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                  </div>
+                  <div class="text-xs text-emerald-300">Tap any industry below to test live</div>
+                </div>
+              </div>
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Interactive</span>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5 mb-3.5" id="simButtons">
+              <button data-sim="dental" class="sim-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500 text-slate-950 transition">Dental Clinic</button>
+              <button data-sim="coaching" class="sim-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 text-slate-300 hover:bg-white/10 transition">Coaching / IELTS</button>
+              <button data-sim="salon" class="sim-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 text-slate-300 hover:bg-white/10 transition">Unisex Salon</button>
+              <button data-sim="workshop" class="sim-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 text-slate-300 hover:bg-white/10 transition">Car Workshop</button>
+            </div>
+
+            <div id="simChat" class="h-72 overflow-y-auto space-y-3 p-3 rounded-2xl bg-navy-950/85 border border-white/5 text-xs sm:text-sm"></div>
+
+            <form id="simForm" class="mt-3 flex gap-2">
+              <input id="simInput" type="text" placeholder="Type 'price', 'slot', or 'demo' to test..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-navy-950 border border-white/15 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400" />
+              <button type="submit" class="px-3.5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold transition flex items-center justify-center">
+                <i data-lucide="send" class="w-4 h-4"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 CORE SERVICES -->
+    <section id="services" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 reveal">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">What We Build</span>
+        <h2 class="text-3xl sm:text-4xl font-black text-white mt-2">4 High-Impact Digital Growth Engines</h2>
+        <p class="text-slate-400 text-sm sm:text-base mt-2">Practical, ROI-driven systems designed for Indian &amp; international local businesses.</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="glass-card tilt-card rounded-2xl p-6 space-y-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-400">
+            <i data-lucide="message-square-code" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-lg font-bold text-white">WhatsApp Automation</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">24/7 instant replies, automatic slot booking, fee/sitting reminders, and 6-month repeat customer recall with ₹0 ad spend.</p>
+        </div>
+
+        <div class="glass-card tilt-card rounded-2xl p-6 space-y-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400">
+            <i data-lucide="workflow" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-lg font-bold text-white">AI Workflow Systems</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">Custom AI agents that qualify leads, sync to Google Sheets/CRM, send parent/patient alerts, and cut manual staff workload.</p>
+        </div>
+
+        <div class="glass-card tilt-card rounded-2xl p-6 space-y-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-violet-500/15 border border-violet-400/30 flex items-center justify-center text-violet-400">
+            <i data-lucide="globe" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-lg font-bold text-white">Business Websites</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">Ultra-fast, mobile-first websites, booking portals, and admin dashboards built to turn Google Maps visitors into paying leads.</p>
+        </div>
+
+        <div class="glass-card tilt-card rounded-2xl p-6 space-y-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-400">
+            <i data-lucide="clapperboard" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-lg font-bold text-white">3D Story &amp; Promo Videos</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">High-retention 9:16 Pixar-style character story ads and word-synced documentary explainers tailored for Reels &amp; Shorts.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOLUTIONS STORE -->
+    <section id="store" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 reveal">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Ready-to-Launch Store</span>
+          <h2 class="text-3xl sm:text-4xl font-black text-white mt-2">Our Built Solutions Store</h2>
+          <p class="text-slate-400 text-sm sm:text-base mt-2 max-w-xl">Jo systems hum already bana chuke hain — apne business ke naam par customize karwao aur 7 din free pilot chalao.</p>
+        </div>
+
+        <div class="flex flex-wrap gap-2" id="storeFilters">
+          <button data-cat="all" class="store-filter px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-500 text-slate-950 transition">All Systems (6)</button>
+          <button data-cat="whatsapp" class="store-filter px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/5 text-slate-300 hover:bg-white/10 transition">WhatsApp OS</button>
+          <button data-cat="web" class="store-filter px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/5 text-slate-300 hover:bg-white/10 transition">Web &amp; Portals</button>
+          <button data-cat="video" class="store-filter px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/5 text-slate-300 hover:bg-white/10 transition">3D Story Ads</button>
+        </div>
+      </div>
+
+      <div id="storeGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- PROCESS & SECURITY -->
+    <section id="process" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 reveal">
+      <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+        <div class="lg:col-span-7 glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Zero-Risk Onboarding</span>
+            <h2 class="text-2xl sm:text-3xl font-black text-white mt-2">How We Launch Your System in 3 Steps</h2>
+            <div class="mt-7 space-y-5">
+              <div class="flex gap-4 items-start">
+                <div class="w-10 h-10 shrink-0 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-black flex items-center justify-center">01</div>
+                <div>
+                  <h3 class="font-bold text-white text-base">60-Second Custom Video Demo</h3>
+                  <p class="text-sm text-slate-400 mt-0.5">Pehle aapke exact business name aur workflow par tailored demo dekho — bilkul free, zero commitment.</p>
+                </div>
+              </div>
+              <div class="flex gap-4 items-start">
+                <div class="w-10 h-10 shrink-0 rounded-xl bg-sky-500/20 border border-sky-400/40 text-sky-300 font-black flex items-center justify-center">02</div>
+                <div>
+                  <h3 class="font-bold text-white text-base">10-Minute Requirement Call</h3>
+                  <p class="text-sm text-slate-400 mt-0.5">Aapke exact services, timings, rates aur staff flow samajh kar system customize karte hain.</p>
+                </div>
+              </div>
+              <div class="flex gap-4 items-start">
+                <div class="w-10 h-10 shrink-0 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-300 font-black flex items-center justify-center">03</div>
+                <div>
+                  <h3 class="font-bold text-white text-base">7-Day Free Live Pilot</h3>
+                  <p class="text-sm text-slate-400 mt-0.5">Real customers par 7 din live test karo. Jab aapko khud result aur ROI dikhe, tab aage badho.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 glass-card rounded-3xl p-6 sm:p-8 border border-sky-400/25 bg-gradient-to-br from-sky-950/60 via-navy-900/90 to-emerald-950/40 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-sky-500/20 border border-sky-400/40 flex items-center justify-center text-sky-300 mb-4">
+              <i data-lucide="shield-check" class="w-6 h-6"></i>
+            </div>
+            <h2 class="text-2xl font-black text-white">100% Data Privacy &amp; Security</h2>
+            <p class="text-sm text-slate-300 mt-2 leading-relaxed">
+              Clinics, academies aur local brands ke liye customer data sabse zaroori hota hai. Har system me built-in security milti hai:
+            </p>
+            <ul class="mt-5 space-y-3 text-sm text-slate-200">
+              <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> Official Meta WhatsApp Architecture</li>
+              <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> Encrypted Private Cloud Database</li>
+              <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> Zero Third-Party Data Sharing</li>
+              <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> 100% Owner Admin Control &amp; Instant Export</li>
+            </ul>
+          </div>
+          <button id="securityContactBtn" class="mt-6 w-full py-3 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-200 font-bold text-sm transition">
+            Ask Raman About Security Setup
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VERIFIED CLIENT REVIEWS -->
+    <section id="reviews" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 reveal">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Client Feedback Portal</span>
+          <h2 class="text-3xl sm:text-4xl font-black text-white mt-2">Verified Client Reviews</h2>
+          <p class="text-slate-400 text-sm sm:text-base mt-2 max-w-xl">
+            Jinhone humari WhatsApp Automation, Website ya Video services li hain, wo yahan apna real feedback aur star rating share kar sakte hain.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <button id="copyReviewLinkBtn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-slate-200 text-xs sm:text-sm font-semibold transition">
+            <i data-lucide="link" class="w-4 h-4 text-emerald-400"></i>
+            <span>Copy Review Link</span>
+          </button>
+          <button id="openReviewModalBtn" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs sm:text-sm font-extrabold transition shadow-lg shadow-emerald-500/20">
+            <i data-lucide="star" class="w-4 h-4"></i>
+            <span>Write a Client Review</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-5 mb-6 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <div class="text-3xl font-black text-amber-400" id="avgRatingDisplay">5.0 ★</div>
+          <div>
+            <div class="text-sm font-bold text-white" id="reviewCountDisplay">Verified Client Reviews Portal Active</div>
+            <div class="text-xs text-slate-400">100% genuine reviews — zero fake testimonials</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 text-xs text-emerald-300 bg-emerald-500/10 border border-emerald-500/25 px-3.5 py-2 rounded-xl">
+          <i data-lucide="badge-check" class="w-4 h-4"></i>
+          <span>Clients can post feedback directly after project delivery</span>
+        </div>
+      </div>
+
+      <div id="reviewsGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 pb-20 reveal">
+      <div class="rounded-3xl p-8 sm:p-12 bg-gradient-to-r from-emerald-600/25 via-teal-600/20 to-sky-600/25 border border-emerald-400/30 text-center">
+        <h2 class="text-2xl sm:text-4xl font-black text-white max-w-2xl mx-auto">Ready to Put Your Business on 24/7 Autopilot?</h2>
+        <p class="text-slate-300 text-sm sm:text-base mt-3 max-w-xl mx-auto">
+          Message Raman directly on WhatsApp with your business name &amp; city — get your custom 60-second demo and 7-day free pilot started today.
+        </p>
+        <div class="mt-7 flex flex-wrap justify-center gap-3.5">
+          <button id="footerCtaBtn" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm sm:text-base transition shadow-xl shadow-emerald-500/25">
+            <i data-lucide="message-circle" class="w-5 h-5"></i>
+            <span>Chat With Raman on WhatsApp</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="relative z-10 border-t border-white/10 bg-navy-950/90 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-400">
+      <div>
+        <strong class="text-white">NexaFlow Studio</strong> • Founded by Raman • Hisar, Haryana, India
+      </div>
+      <div id="footerContactDisplay" class="text-slate-300"></div>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP -->
+  <button id="floatingWaBtn" aria-label="Chat on WhatsApp" class="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-2xl shadow-emerald-500/40 flex items-center justify-center pulse-ring transition hover:scale-110">
+    <i data-lucide="message-circle" class="w-7 h-7"></i>
+  </button>
+
+  <!-- PRODUCT PREVIEW MODAL -->
+  <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="glass-card rounded-3xl max-w-xl w-full p-6 sm:p-7 border border-emerald-400/30 relative max-h-[90vh] overflow-y-auto">
+      <button id="closeProductModal" class="absolute top-4 right-4 p-2 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div id="productModalBody"></div>
+    </div>
+  </div>
+
+  <!-- WRITE REVIEW MODAL -->
+  <div id="reviewModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="glass-card rounded-3xl max-w-lg w-full p-6 sm:p-7 border border-emerald-400/30 relative">
+      <button id="closeReviewModal" class="absolute top-4 right-4 p-2 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <h3 class="text-xl font-black text-white">Submit Your Client Review</h3>
+      <p class="text-xs text-slate-400 mt-1">Share your real experience working with NexaFlow Studio.</p>
+
+      <form id="reviewForm" class="mt-5 space-y-4">
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Your Name *</label>
+            <input id="revName" required type="text" placeholder="e.g. Dr. Amit Verma" class="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-white/15 text-sm text-white focus:outline-none focus:border-emerald-400" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Business Name &amp; City *</label>
+            <input id="revBiz" required type="text" placeholder="e.g. Smile Care, Hisar" class="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-white/15 text-sm text-white focus:outline-none focus:border-emerald-400" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Service Taken *</label>
+          <select id="revService" class="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-white/15 text-sm text-white focus:outline-none focus:border-emerald-400">
+            <option value="WhatsApp Automation">WhatsApp Automation</option>
+            <option value="AI Workflow System">AI Workflow System</option>
+            <option value="Business Website">Business Website</option>
+            <option value="3D Story / Promo Video">3D Story / Promo Video</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Rating *</label>
+          <div id="starPicker" class="flex items-center gap-2">
+            <button type="button" data-star="1" class="star-btn text-2xl text-amber-400 transition hover:scale-125">★</button>
+            <button type="button" data-star="2" class="star-btn text-2xl text-amber-400 transition hover:scale-125">★</button>
+            <button type="button" data-star="3" class="star-btn text-2xl text-amber-400 transition hover:scale-125">★</button>
+            <button type="button" data-star="4" class="star-btn text-2xl text-amber-400 transition hover:scale-125">★</button>
+            <button type="button" data-star="5" class="star-btn text-2xl text-amber-400 transition hover:scale-125">★</button>
+            <span id="starLabel" class="text-xs font-bold text-amber-300 ml-2">5 / 5 Stars</span>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Your Review *</label>
+          <textarea id="revText" required rows="3" placeholder="How did our automation, website or video help your business?" class="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-white/15 text-sm text-white focus:outline-none focus:border-emerald-400"></textarea>
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm transition">
+          Publish Verified Review
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
